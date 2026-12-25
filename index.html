@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiQuant Security</title>
+<meta name="description" content="AiQuant Security (AiQuantSecurity.com) is an independent directory and free vendor-matching service for AI security, prompt-injection and agent defense, and post-quantum readiness.">
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --ink: #0f1c2e;
+    --muted: #4d5d73;
+    --line: #d9e2ee;
+    --brand: #0b3a5b;
+    --brand-2: #0e7490;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --warn-bg: #fff8eb;
+    --warn-line: #f0d7a6;
+    --shadow: 0 10px 30px rgba(15, 28, 46, 0.08);
+    --radius: 16px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  a { color: var(--brand-2); }
+  .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+  header.site {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(145deg, var(--brand), var(--brand-2));
+    display: grid; place-items: center; color: white; font-size: 16px;
+  }
+  nav.links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  nav.links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  nav.links a:hover { color: var(--brand); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 999px; padding: 11px 18px;
+    font: inherit; font-weight: 650; cursor: pointer; text-decoration: none;
+  }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: #082c46; }
+  .btn-ghost { background: #fff; color: var(--brand); border: 1px solid var(--line); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .hero {
+    background:
+      radial-gradient(900px 380px at 90% -10%, rgba(14,116,144,0.18), transparent 60%),
+      linear-gradient(180deg, #eaf2f8 0%, var(--bg) 100%);
+    padding: 64px 0 36px;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 700; color: var(--brand-2); background: #fff; border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 10px;
+  }
+  h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.12; margin: 14px 0 12px; letter-spacing: -0.03em; }
+  .lead { font-size: 1.12rem; color: var(--muted); max-width: 68ch; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .trust-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .pill { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 0.88rem; color: var(--muted); }
+  section { padding: 48px 0; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 8px; letter-spacing: -0.02em; }
+  .section-lead { color: var(--muted); margin: 0 0 22px; max-width: 70ch; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 22px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+  .card p { margin: 0 0 10px; color: var(--muted); }
+  .card ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink); }
+  .card li { margin: 6px 0; }
+  .note {
+    background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 12px;
+    padding: 10px 12px; color: #6b4e16; font-size: 0.92rem; margin-top: 12px;
+  }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  input[type="search"], input[type="text"], input[type="email"], select, textarea {
+    width: 100%; border: 1px solid #c9d5e4; border-radius: 10px; padding: 11px 12px;
+    font: inherit; background: #fff; color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid rgba(14,116,144,0.35); border-color: var(--brand-2); }
+  .toolbar input[type="search"] { flex: 1 1 240px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 8px 12px; font: inherit; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .provider h3 { margin: 0 0 6px; }
+  .provider .meta { font-size: 0.82rem; color: var(--brand-2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .tag { background: var(--accent-soft); color: #0f5c56; border-radius: 999px; padding: 3px 8px; font-size: 0.78rem; font-weight: 650; }
+  .provider p { color: var(--muted); font-size: 0.95rem; }
+  .empty { display: none; padding: 24px; text-align: center; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: var(--radius); }
+  .form-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
+  label { display: block; font-weight: 650; margin: 14px 0 6px; }
+  .hint { font-weight: 400; color: var(--muted); font-size: 0.88rem; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .toggle {
+    display: flex; gap: 10px; align-items: flex-start; background: #f7fafc;
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 14px;
+  }
+  .toggle input { margin-top: 4px; }
+  .disclosure {
+    margin-top: 14px; font-size: 0.9rem; color: var(--muted);
+    background: #f8fafc; border-left: 3px solid var(--brand-2); padding: 10px 12px;
+  }
+  .error { color: #9f1239; font-size: 0.9rem; min-height: 1.2em; margin-top: 8px; }
+  pre.brief {
+    white-space: pre-wrap; word-break: break-word; background: #0f1c2e; color: #e8eef6;
+    border-radius: 12px; padding: 14px; font-size: 0.86rem; min-height: 220px; margin: 0 0 12px;
+  }
+  .brief-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .status { font-size: 0.88rem; color: var(--accent); min-height: 1.2em; margin-top: 8px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 0.92rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 900px) {
+    .grid-2, .form-layout, .dir-grid { grid-template-columns: 1fr; }
+    .row-2 { grid-template-columns: 1fr; }
+    nav.links a:not(.btn) { display: none; }
+  }
+</style>
+</head>
+<body>
+  <!--
+    BRAND SWAP: change BRAND_NAME in the script below, and the <title> / header text if you want them to match before JS runs.
+    The script copies BRAND_NAME into every element marked data-brand.
+  -->
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true">◆</span>
+        <span data-brand>AiQuant Security</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#directory">Directory</a>
+        <a href="#match">Get matched</a>
+        <a class="btn btn-primary" href="#match">Free matching</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Independent directory · Free vendor matching</span>
+        <h1>Find the right specialists for AI security and post-quantum readiness.</h1>
+        <p class="lead">
+          <span data-brand>AiQuant Security</span> is an independent directory and free matching service.
+          Tell us how your business uses AI and what data is involved. We help you compare providers for
+          prompt-injection and AI agent defense, and for post-quantum readiness, then introduce you to a suitable specialist if you want one.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#match">Start the 5-question match</a>
+          <a class="btn btn-ghost" href="#directory">Browse the directory</a>
+        </div>
+        <div class="trust-row">
+          <span class="pill">No “100% prevention” claims</span>
+          <span class="pill">Referral-fee disclosure on every match</span>
+          <span class="pill">Listings link to official provider sites</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2>Two service tracks</h2>
+        <p class="section-lead">AI security and post-quantum readiness are different problems. We keep them separate so you are matched with the right kind of specialist.</p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>AI Security &amp; Prompt-Injection Review</h3>
+            <p>For businesses using AI that can read email, documents, tickets, websites, or customer records, or that can take actions.</p>
+            <ul>
+              <li>Review what AI tools and agents can access and do.</li>
+              <li>Look at prompt-injection exposure from untrusted content the AI reads.</li>
+              <li>Recommend layered controls, in line with OWASP guidance: limit permissions, constrain tool access, and keep a human approval step for sensitive actions.</li>
+              <li>Prioritized fixes your team or provider can act on.</li>
+            </ul>
+            <div class="note">No review can promise complete prevention of prompt injection. The goal is to reduce exposure and limit what an AI can do if it is misled.</div>
+          </article>
+          <article class="card">
+            <h3>Post-Quantum Readiness Review</h3>
+            <p>For organizations that hold long-lived confidential information or run complex technology environments.</p>
+            <ul>
+              <li>Cryptographic inventory, sometimes called a CBOM (cryptography bill of materials): where encryption, keys, and certificates are used.</li>
+              <li>Vendor readiness review: how key technology providers plan to support post-quantum standards.</li>
+              <li>Migration roadmap aligned with NIST post-quantum cryptography standards and planning guidance.</li>
+            </ul>
+            <div class="note">Post-quantum readiness is about preparing encryption and vendors for migration. It is separate from AI security. Matching for this track is by request until a post-quantum partner confirms referral terms.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="directory">
+      <div class="wrap">
+        <h2>Directory</h2>
+        <p class="section-lead">Providers and tools from our partner research. Descriptions are based on each organization’s public pages. A listing is not an endorsement, rating, or confirmation of a referral agreement.</p>
+        <div class="toolbar">
+          <label class="sr-only" for="search">Search providers</label>
+          <input id="search" type="search" placeholder="Search by name, focus, or keyword" autocomplete="off">
+          <div class="filters" role="group" aria-label="Filter by category">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI / Prompt injection</button>
+            <button class="chip" type="button" data-filter="pqc" aria-pressed="false">Post-quantum</button>
+            <button class="chip" type="button" data-filter="agent" aria-pressed="false">AI agent tools</button>
+            <button class="chip" type="button" data-filter="smb" aria-pressed="false">General SMB</button>
+          </div>
+        </div>
+        <div class="dir-grid" id="dirGrid"></div>
+        <p class="empty" id="emptyState">No providers match that search. Try another keyword or category.</p>
+      </div>
+    </section>
+
+    <section id="match">
+      <div class="wrap">
+        <h2>5-question security match</h2>
+        <p class="section-lead">Answer five short questions. We generate a brief you can copy or email to us. Nothing is sent automatically from this page unless you connect a form service.</p>
+        <div class="form-layout">
+          <form class="card" id="matchForm" novalidate>
+            <div class="row-2">
+              <div>
+                <label for="fullName">Your name</label>
+                <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+              </div>
+              <div>
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" autocomplete="organization" required>
+              </div>
+            </div>
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+
+            <label for="q1">1. Which AI tools or automations are you using?</label>
+            <textarea id="q1" name="q1" rows="3" required placeholder="For example: ChatGPT, Microsoft Copilot, a support chatbot, AI agents, workflow automations"></textarea>
+
+            <label for="q2">2. What company information can they access?</label>
+            <textarea id="q2" name="q2" rows="3" required placeholder="For example: client financials, email, contracts, customer records"></textarea>
+
+            <label for="q3">3. Can they send messages, change records, or take other actions?</label>
+            <select id="q3" name="q3" required>
+              <option value="">Select one</option>
+              <option>Yes — they can send messages, change records, or take actions</option>
+              <option>Sometimes — only with approval</option>
+              <option>No — they only read or draft</option>
+              <option>Not sure</option>
+            </select>
+
+            <label for="q4">4. Who manages your IT and security?</label>
+            <input id="q4" name="q4" type="text" required placeholder="For example: in-house IT, an outside MSP, the owner">
+
+            <label for="q5">5. Is there a specific concern, customer requirement, budget, or deadline?</label>
+            <textarea id="q5" name="q5" rows="3" required placeholder="Optional details are welcome, but please share whatever applies"></textarea>
+
+            <label class="toggle" for="pqcTrack">
+              <input id="pqcTrack" name="pqcTrack" type="checkbox">
+              <span><strong>Also interested in post-quantum readiness.</strong> <span class="hint">Check this if you hold long-lived confidential data or want a cryptographic inventory and migration roadmap.</span></span>
+            </label>
+
+            <p class="disclosure">
+              Disclosure: <span data-brand>AiQuant Security</span> is an independent introducer. We may receive a referral fee from a provider if you hire them. A match is not a guarantee of results, and no security review can promise complete prevention.
+            </p>
+
+            <div style="margin-top:16px">
+              <button class="btn btn-primary" type="submit">Generate my match brief</button>
+            </div>
+            <p class="error" id="formError" role="alert"></p>
+          </form>
+
+          <aside class="card" aria-live="polite">
+            <h3>Your brief</h3>
+            <p class="hint">The brief appears here after you submit the form.</p>
+            <pre class="brief" id="briefOut">No brief yet.</pre>
+            <div class="brief-actions">
+              <button class="btn btn-ghost" type="button" id="copyBrief" disabled>Copy Brief</button>
+              <a class="btn btn-accent" id="mailtoBrief" href="mailto:christion.kirkley@kirkcapital.biz" aria-disabled="true">Email brief</a>
+            </div>
+            <p class="status" id="copyStatus"></p>
+            <!--
+              LIVE FORM CAPTURE: set FORMSPREE_ENDPOINT near the top of the script below.
+              Example: const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+              Leave it empty to use Copy Brief + the pre-filled mailto only.
+            -->
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong data-brand>AiQuant Security</strong>
+      · AiQuantSecurity.com · Operated by KirkCapital LLC ·
+      <a href="mailto:christion.kirkley@kirkcapital.biz">christion.kirkley@kirkcapital.biz</a>
+      <p>Independent directory and referral matching. We may receive a referral fee from a provider. Listings summarize public provider pages and are not ratings or endorsements.</p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ===== Easy brand swap =====
+  var BRAND_NAME = "AiQuant Security";
+  var CONTACT_EMAIL = "christion.kirkley@kirkcapital.biz";
+
+  // Formspree endpoint. Leave empty until the form is created. Example: https://formspree.io/f/YOUR_FORM_ID
+  var FORMSPREE_ENDPOINT = "";
+
+  document.querySelectorAll("[data-brand]").forEach(function (el) {
+    el.textContent = BRAND_NAME;
+  });
+  document.title = BRAND_NAME;
+
+  var providers = [
+    {
+      name: "Redline Cyber Security",
+      url: "https://www.redlinecybersecurity.com/",
+      kind: "Security testing firm",
+      categories: ["ai"],
+      tags: ["AI / LLM security", "Prompt injection", "Agents & tools", "Penetration testing"],
+      description: "Detroit-based penetration testing firm. Its partner page lists AI & LLM security covering prompt injection, RAG pipelines, agents and tools, data leakage, and AI red teaming, alongside web, API, network, and cloud testing."
+    },
+    {
+      name: "Redbot Security",
+      url: "https://redbotsecurity.com/",
+      kind: "Offensive security firm",
+      categories: ["ai"],
+      tags: ["AI security", "Prompt injection", "LLMs", "Agents", "RAG"],
+      description: "Offensive security firm. Its partner page describes AI security testing across LLMs, agents, RAG, copilots, and tool integrations, including prompt injection, data leakage, and unsafe model behavior."
+    },
+    {
+      name: "AQtive Guard",
+      url: "https://www.aqtiveguard.com/",
+      kind: "Security platform",
+      categories: ["ai", "pqc"],
+      tags: ["AI security", "Post-quantum", "Cryptographic posture"],
+      description: "Platform from SandboxAQ that helps teams secure the AI they build and what employees use, and prepare for post-quantum cryptography. Its site describes discovering where cryptography lives, assessing risk, and planning migration to post-quantum standards."
+    },
+    {
+      name: "HOL Guard",
+      url: "https://hol.org/guard",
+      kind: "AI agent security tool",
+      categories: ["ai", "agent"],
+      tags: ["AI agents", "MCP", "Approvals", "Runtime policy"],
+      description: "Runtime policy layer for AI agents, MCP servers, and developer tools. It checks policy before risky tool calls and lets teams approve or block actions. It is a product listing, not a consulting firm."
+    },
+    {
+      name: "Actionable Security",
+      url: "https://actionablesec.com/",
+      kind: "Small-business security firm",
+      categories: ["smb", "ai"],
+      tags: ["General SMB", "Risk assessments", "vCISO", "vCAIO advisory"],
+      description: "Small-business cybersecurity firm offering risk assessments, vCISO advisory, penetration testing, and MDR. Its site also describes Virtual Chief AI Officer (vCAIO) advisory: AI governance, risk management, and configuration review for tools such as Copilot, ChatGPT, Claude, and Gemini. Hands-on AI attack testing is not advertised."
+    },
+    {
+      name: "Haden Grey",
+      url: "https://hadengrey.com/",
+      kind: "Managed security services",
+      categories: ["smb"],
+      tags: ["General security", "Identity", "Cloud", "Network", "Endpoint"],
+      description: "Managed security and consulting firm focused on identity and access management, penetration testing, and cloud, network, and endpoint security. AI-security testing and post-quantum services are not advertised on its public pages reviewed for this directory."
+    }
+  ];
+
+  var grid = document.getElementById("dirGrid");
+  var search = document.getElementById("search");
+  var empty = document.getElementById("emptyState");
+  var activeFilter = "all";
+
+  function renderDirectory() {
+    var q = (search.value || "").trim().toLowerCase();
+    var shown = providers.filter(function (p) {
+      var inCat = activeFilter === "all" || p.categories.indexOf(activeFilter) !== -1;
+      var hay = (p.name + " " + p.kind + " " + p.description + " " + p.tags.join(" ")).toLowerCase();
+      return inCat && (!q || hay.indexOf(q) !== -1);
+    });
+    grid.innerHTML = "";
+    shown.forEach(function (p) {
+      var article = document.createElement("article");
+      article.className = "card provider";
+      var tags = p.tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + "</span>"; }).join("");
+      article.innerHTML =
+        '<div class="meta">' + escapeHtml(p.kind) + "</div>" +
+        "<h3>" + escapeHtml(p.name) + "</h3>" +
+        '<div class="tags">' + tags + "</div>" +
+        "<p>" + escapeHtml(p.description) + "</p>" +
+        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">Official site →</a>';
+      grid.appendChild(article);
+    });
+    empty.style.display = shown.length ? "none" : "block";
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+
+  document.querySelectorAll(".chip").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeFilter = btn.getAttribute("data-filter");
+      document.querySelectorAll(".chip").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderDirectory();
+    });
+  });
+  search.addEventListener("input", renderDirectory);
+  renderDirectory();
+
+  var form = document.getElementById("matchForm");
+  var briefOut = document.getElementById("briefOut");
+  var copyBtn = document.getElementById("copyBrief");
+  var mailBtn = document.getElementById("mailtoBrief");
+  var formError = document.getElementById("formError");
+  var copyStatus = document.getElementById("copyStatus");
+  var latestBrief = "";
+
+  function val(id) {
+    return (document.getElementById(id).value || "").trim();
+  }
+
+  function buildBrief() {
+    var pqc = document.getElementById("pqcTrack").checked ? "Yes" : "No";
+    return [
+      BRAND_NAME + " — Security Match Brief",
+      "----------------------------------------",
+      "Name: " + val("fullName"),
+      "Company: " + val("company"),
+      "Email: " + val("email"),
+      "",
+      "1. AI tools or automations used:",
+      val("q1"),
+      "",
+      "2. Company information they can access:",
+      val("q2"),
+      "",
+      "3. Can they send messages, change records, or take other actions?",
+      val("q3"),
+      "",
+      "4. Who manages IT and security?",
+      val("q4"),
+      "",
+      "5. Specific concern, customer requirement, budget, or deadline:",
+      val("q5"),
+      "",
+      "Post-quantum readiness track requested: " + pqc,
+      "",
+      "Disclosure: The requester was shown that " + BRAND_NAME + " may receive a referral fee from a provider if they hire them."
+    ].join("\n");
+  }
+
+  function validEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    formError.textContent = "";
+    copyStatus.textContent = "";
+
+    var required = ["fullName", "company", "email", "q1", "q2", "q3", "q4", "q5"];
+    for (var i = 0; i < required.length; i++) {
+      if (!val(required[i])) {
+        formError.textContent = "Please complete your contact details and all five questions.";
+        document.getElementById(required[i]).focus();
+        return;
+      }
+    }
+    if (!validEmail(val("email"))) {
+      formError.textContent = "Please enter a valid email address.";
+      document.getElementById("email").focus();
+      return;
+    }
+
+    latestBrief = buildBrief();
+    briefOut.textContent = latestBrief;
+    copyBtn.disabled = false;
+    mailBtn.setAttribute("aria-disabled", "false");
+    var subject = encodeURIComponent(BRAND_NAME + " match brief — " + val("company"));
+    var body = encodeURIComponent(latestBrief);
+    mailBtn.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+
+    if (FORMSPREE_ENDPOINT) {
+      copyStatus.textContent = "Brief generated. Sending it now… You can still copy it or email it.";
+      fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          brand: BRAND_NAME,
+          name: val("fullName"),
+          company: val("company"),
+          email: val("email"),
+          _replyto: val("email"),
+          subject: BRAND_NAME + " match brief — " + val("company"),
+          q1: val("q1"),
+          q2: val("q2"),
+          q3: val("q3"),
+          q4: val("q4"),
+          q5: val("q5"),
+          postQuantumTrack: document.getElementById("pqcTrack").checked,
+          brief: latestBrief
+        })
+      }).then(function (res) {
+        copyStatus.textContent = res.ok
+          ? "Thank you. Your match brief was sent. You can still copy it or email it."
+          : "Your brief is ready, but it was not sent. Please use Copy Brief or Email brief.";
+      }).catch(function () {
+        copyStatus.textContent = "Your brief is ready, but it was not sent. Please use Copy Brief or Email brief.";
+      });
+    } else {
+      copyStatus.textContent = "Brief generated. Copy it or email it — this page does not send it by itself.";
+    }
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!latestBrief) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(latestBrief).then(function () {
+        copyStatus.textContent = "Brief copied.";
+      }).catch(function () {
+        fallbackCopy(latestBrief);
+      });
+    } else {
+      fallbackCopy(latestBrief);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      copyStatus.textContent = "Brief copied.";
+    } catch (e) {
+      copyStatus.textContent = "Copy failed. Select the brief text and copy it manually.";
+    }
+    document.body.removeChild(ta);
+  }
+
+  mailBtn.addEventListener("click", function (event) {
+    if (!latestBrief) event.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
