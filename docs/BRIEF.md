@@ -10,6 +10,7 @@ Source: the handoff written by Grok and passed on by Christion on 2026-12-25. Th
 - **Lead magnet:** a free scan that uses public information only, plus a self-assessment the visitor fills in.
 - **Match form:** five questions with contact details and a referral-fee disclosure.
 - **Hosting:** GitHub Pages, with Formspree for the form. No monthly cost.
+- **Look:** dark charcoal and black, off-white type, oversized name, thin square boxes, with yellow, red and teal accents.
 - **Tone:** neutral adviser, plain English, no hype.
 
 ## Suggested, not confirmed
@@ -22,5 +23,5 @@ Source: the handoff written by Grok and passed on by Christion on 2026-12-25. Th
 
 - The domain. AiQuantSecurity.com was chosen before the rename and had not been bought at the handoff.
 - Where to run the full scan for website visitors. GitHub Pages can only do the DNS checks.
-- Logo, colours, postal address and booking link.
+- Final logo, postal address and booking link.
 - Who checks the legal side of cold outreach. Nothing in this repository is legal advice.

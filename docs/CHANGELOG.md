@@ -2,6 +2,17 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-25 23:57 UTC, Claude
+
+**Redesigned `index.html`** in the dark style Christion chose from screenshots: charcoal and black, off-white type, oversized name, thin square boxes, and yellow, red and teal points. The artwork, logo and wording are original.
+
+- The background is a lattice drawn in code, a nod to the lattice maths behind post-quantum encryption. It is decoration, not live data, and it stays still for visitors who ask for reduced motion.
+- Section order is now Free scan, Services, Directory, Get matched, with a menu and a search shortcut.
+- The scan rules, directory entries and match form work as before. Copy was shortened, and a note now says that lookups go through Cloudflare's public DNS.
+- Added `fonts/` with Host Grotesk (open licence included), served from this site.
+
+**Tested:** scan, menu, search and match form in a browser at phone and desktop sizes, with stand-in DNS answers. Unit tests pass.
+
 ## 2026-12-25 19:31 UTC, Claude
 
 **Fixed in `passive_scorecard.py`**
