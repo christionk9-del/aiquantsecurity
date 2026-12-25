@@ -1,6 +1,6 @@
-# AiQuant Security
+# AQS Cyber
 
-AiQuant Security (AiQuantSecurity.com) is an independent directory and free vendor-matching site for AI security (prompt injection and AI agent defense) and post-quantum readiness.
+AQS Cyber (AI Quantum Security) is an independent directory and free vendor-matching site for AI security (prompt injection and AI agent defense) and post-quantum readiness.
 
 This repository hosts the static site on GitHub Pages.
 
@@ -8,7 +8,9 @@ Preview (before the custom domain is connected): https://christionk9-del.github.
 
 No `CNAME` file is committed yet, so the `github.io` preview works over HTTPS before AiQuantSecurity.com is registered.
 
-## Point AiQuantSecurity.com at GitHub Pages
+## Connect a custom domain
+
+The steps below use AiQuantSecurity.com, which was chosen before the business was renamed. Replace it if a new domain is picked.
 
 Do this only after the domain is purchased. At the domain registrar, create these DNS records:
 
@@ -57,8 +59,8 @@ The homepage includes **Free Public Security Snapshot & AI Risk Scorecard**.
 It only reads public information:
 
 - DNS-over-HTTPS for SPF, DMARC, CAA, and DNSSEC
-- One normal HTTPS GET of the homepage, used for security headers
 - One normal HTTPS GET of `/robots.txt`
+- One normal HTTPS GET of the homepage, used for security headers. Skipped if robots.txt disallows it.
 - One normal HTTPS GET of `/.well-known/security.txt`
 - Standard TLS handshakes on port 443 to read the TLS version, certificate dates, and whether `X25519MLKEM768` is accepted
 
@@ -71,3 +73,17 @@ python3 passive_scorecard.py cloudflare.com --json
 ```
 
 The score is a 0–100 public snapshot with an A–F grade. It is not an authorized penetration test or an AI prompt-injection audit.
+
+Checks that could not be completed show "Not known" and do not lower the score. If fewer than 60% of the scored checks finish, no grade is given. The post-quantum check needs OpenSSL 3.5 or later on your machine; with an older version it shows "Not known".
+
+Do not run this script behind a public web address as it is. It does not stop visitors from pointing it at private network addresses.
+
+## Tests
+
+```bash
+python3 -m unittest
+```
+
+## Working on this project
+
+Read [AGENTS.md](AGENTS.md) first. Current facts are in [docs/BRIEF.md](docs/BRIEF.md), and every change is recorded in [docs/CHANGELOG.md](docs/CHANGELOG.md).

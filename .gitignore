@@ -1,0 +1,7 @@
+__pycache__/
+# This repository is public. Reports about companies and lead data stay out of it.
+reports/
+report*.html
+sample-report*.html
+leads*
+.env
