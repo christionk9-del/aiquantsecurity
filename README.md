@@ -38,3 +38,36 @@ var FORMSPREE_ENDPOINT = "";
 ```
 
 Commit the change. When the endpoint is set, submitting the 5-question form sends the brief to Formspree as JSON and still shows Copy Brief and the email button as a fallback.
+
+
+## Free public snapshot lead magnet
+
+The homepage includes **Free Public Security Snapshot & AI Risk Scorecard**.
+
+- **Instant Public Domain Check** runs in the browser with public DNS-over-HTTPS lookups for SPF, DMARC, CAA, and DNSSEC. It does not scan the site, test ports, or probe AI systems.
+- **60-Second AI Agent Risk Self-Assessment** scores six answers the visitor gives about their own AI use. It is self-reported, not a technical test.
+- Both results can pre-fill the 5-question match form.
+
+`SCORECARD_API_URL` in `index.html` is optional and empty by default. Set it only if `passive_scorecard.py` is later hosted behind an API that returns JSON with `score` and `grade`.
+
+## Run the full passive scorecard locally
+
+`passive_scorecard.py` is a Python 3 script. It uses the standard library, plus the `openssl` command if it is installed, to check hybrid post-quantum key exchange.
+
+It only reads public information:
+
+- DNS-over-HTTPS for SPF, DMARC, CAA, and DNSSEC
+- One normal HTTPS GET of the homepage, used for security headers
+- One normal HTTPS GET of `/robots.txt`
+- One normal HTTPS GET of `/.well-known/security.txt`
+- Standard TLS handshakes on port 443 to read the TLS version, certificate dates, and whether `X25519MLKEM768` is accepted
+
+It does not port-scan, fuzz, or send prompt-injection attacks.
+
+```bash
+python3 passive_scorecard.py cloudflare.com
+python3 passive_scorecard.py cloudflare.com --html report.html
+python3 passive_scorecard.py cloudflare.com --json
+```
+
+The score is a 0–100 public snapshot with an A–F grade. It is not an authorized penetration test or an AI prompt-injection audit.

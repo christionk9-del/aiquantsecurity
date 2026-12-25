@@ -137,6 +137,25 @@
     .row-2 { grid-template-columns: 1fr; }
     nav.links a:not(.btn) { display: none; }
   }
+
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn { border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 9px 14px; font: inherit; cursor: pointer; font-weight: 650; }
+  .tab-btn[aria-selected="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .tab-panel[hidden] { display: none; }
+  .domain-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .domain-row input { flex: 1 1 240px; }
+  .snap-result { margin-top: 16px; display: none; }
+  .snap-result.show { display: block; }
+  .grade-line { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
+  .grade-badge { width: 72px; height: 72px; border-radius: 18px; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 2rem; font-weight: 800; }
+  .snap-list { list-style: none; padding: 0; margin: 0; }
+  .snap-list li { border-top: 1px solid var(--line); padding: 10px 0; }
+  .snap-list strong { display: block; }
+  .risk-low { color: #0f766e; }
+  .risk-moderate { color: #a16207; }
+  .risk-high { color: #9f1239; }
+  .qgrid { display: grid; gap: 4px; }
+
 </style>
 </head>
 <body>
@@ -152,6 +171,7 @@
       </a>
       <nav class="links" aria-label="Primary">
         <a href="#services">Services</a>
+        <a href="#scorecard">Free snapshot</a>
         <a href="#directory">Directory</a>
         <a href="#match">Get matched</a>
         <a class="btn btn-primary" href="#match">Free matching</a>
@@ -171,7 +191,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#match">Start the 5-question match</a>
-          <a class="btn btn-ghost" href="#directory">Browse the directory</a>
+          <a class="btn btn-ghost" href="#scorecard">Free public snapshot</a>
         </div>
         <div class="trust-row">
           <span class="pill">No “100% prevention” claims</span>
@@ -207,6 +227,90 @@
             </ul>
             <div class="note">Post-quantum readiness is about preparing encryption and vendors for migration. It is separate from AI security. Matching for this track is by request until a post-quantum partner confirms referral terms.</div>
           </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="scorecard">
+      <div class="wrap">
+        <h2>Free Public Security Snapshot &amp; AI Risk Scorecard</h2>
+        <p class="section-lead">Two free checks. The domain snapshot only reads public DNS records. The self-assessment uses your own answers. Neither is a penetration test or an AI prompt-injection audit, and neither probes a company's systems.</p>
+        <div class="tabs" role="tablist" aria-label="Scorecard options">
+          <button class="tab-btn" type="button" role="tab" id="tabDomain" aria-controls="panelDomain" aria-selected="true">Instant Public Domain Check</button>
+          <button class="tab-btn" type="button" role="tab" id="tabAi" aria-controls="panelAi" aria-selected="false">60-Second AI Agent Risk Self-Assessment</button>
+        </div>
+
+        <div class="card tab-panel" id="panelDomain" role="tabpanel" aria-labelledby="tabDomain">
+          <h3>Instant public domain check</h3>
+          <p class="hint">Looks up public email and DNS records: SPF, DMARC, CAA, and DNSSEC. It does not scan ports or test the website itself.</p>
+          <label for="domainInput">Public domain</label>
+          <div class="domain-row">
+            <input id="domainInput" type="text" inputmode="url" placeholder="company.com" autocomplete="off">
+            <button class="btn btn-primary" type="button" id="runDomainCheck">Run Free Passive Check</button>
+          </div>
+          <p class="error" id="domainError" role="alert"></p>
+          <div class="snap-result" id="domainResult" aria-live="polite"></div>
+        </div>
+
+        <div class="card tab-panel" id="panelAi" role="tabpanel" aria-labelledby="tabAi" hidden>
+          <h3>60-second AI agent risk self-assessment</h3>
+          <p class="hint">Answer for your own organization. This is a self-reported snapshot, not a technical test.</p>
+          <form id="aiRiskForm" class="qgrid" novalidate>
+            <label for="ai1">1. Are AI tools connected to email, CRM, documents, or other business systems?</label>
+            <select id="ai1" required>
+              <option value="">Select one</option>
+              <option value="2">Yes, connected to email, CRM, or documents</option>
+              <option value="1">Yes, but only standalone chat with no system connections</option>
+              <option value="0">No AI tools in use</option>
+            </select>
+
+            <label for="ai2">2. Can those AI tools access customer or client data?</label>
+            <select id="ai2" required>
+              <option value="">Select one</option>
+              <option value="2">Yes</option>
+              <option value="1">Limited or unclear</option>
+              <option value="0">No</option>
+            </select>
+
+            <label for="ai3">3. Can they send messages, change records, or take actions on their own?</label>
+            <select id="ai3" required>
+              <option value="">Select one</option>
+              <option value="2">Yes, they can act without a person confirming</option>
+              <option value="1">Only after someone approves</option>
+              <option value="0">No, they only draft or answer</option>
+            </select>
+
+            <label for="ai4">4. Are human approval gates in place for sensitive AI actions?</label>
+            <select id="ai4" required>
+              <option value="">Select one</option>
+              <option value="0">Yes, sensitive actions need approval</option>
+              <option value="1">Sometimes</option>
+              <option value="2">No, or not sure</option>
+            </select>
+
+            <label for="ai5">5. Has anyone tested the AI tools for prompt injection?</label>
+            <select id="ai5" required>
+              <option value="">Select one</option>
+              <option value="0">Yes, an authorized test was done</option>
+              <option value="1">Not sure</option>
+              <option value="2">No</option>
+            </select>
+
+            <label for="ai6">6. Has a post-quantum cryptographic inventory been started?</label>
+            <select id="ai6" required>
+              <option value="">Select one</option>
+              <option value="0">Yes, inventory started or complete</option>
+              <option value="1">Not sure</option>
+              <option value="2">No</option>
+            </select>
+
+            <div style="margin-top:16px">
+              <button class="btn btn-primary" type="submit">See my AI &amp; Quantum Risk Score</button>
+            </div>
+            <p class="error" id="aiError" role="alert"></p>
+          </form>
+          <div class="snap-result" id="aiResult" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -563,6 +667,210 @@
   mailBtn.addEventListener("click", function (event) {
     if (!latestBrief) event.preventDefault();
   });
+
+  // Optional backend for the full passive TLS/header report from passive_scorecard.py.
+  // Leave empty to keep the browser check limited to public DNS-over-HTTPS.
+  // Example: var SCORECARD_API_URL = "https://your-host.example/scorecard";
+  var SCORECARD_API_URL = "";
+
+  function normalizeDomain(raw) {
+    var value = String(raw || "").trim().toLowerCase();
+    value = value.replace(/^https?:\/\//, "");
+    value = value.split("/")[0].split("?")[0].split("#")[0];
+    if (value.indexOf("@") !== -1) value = value.split("@").pop();
+    if (value.indexOf(":") !== -1) value = value.split(":")[0];
+    value = value.replace(/^\.+|\.+$/g, "");
+    if (!value || value.length > 253) return "";
+    if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(value)) return "";
+    var labels = value.split(".");
+    if (labels.length < 2) return "";
+    for (var i = 0; i < labels.length; i++) {
+      if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(labels[i])) return "";
+    }
+    if (["localhost", "local", "internal"].indexOf(labels[labels.length - 1]) !== -1) return "";
+    return value;
+  }
+
+  function gradeFromScore(score) {
+    if (score >= 90) return "A";
+    if (score >= 80) return "B";
+    if (score >= 70) return "C";
+    if (score >= 60) return "D";
+    return "F";
+  }
+
+  function txtValues(payload) {
+    var out = [];
+    (payload.Answer || []).forEach(function (ans) {
+      if (ans.type === 16) {
+        var data = String(ans.data || "");
+        var parts = data.match(/"([^"]*)"/g);
+        out.push(parts ? parts.map(function (p) { return p.slice(1, -1); }).join("") : data.replace(/^"|"$/g, ""));
+      }
+    });
+    return out;
+  }
+
+  function dohQuery(name, type) {
+    var url = "https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type) + "&do=true";
+    return fetch(url, { headers: { Accept: "application/dns-json" } }).then(function (res) {
+      if (!res.ok) throw new Error("DNS lookup failed");
+      return res.json();
+    });
+  }
+
+  function prefillMatch(domain, note) {
+    var company = document.getElementById("company");
+    var q5 = document.getElementById("q5");
+    if (domain && company && !company.value.trim()) company.value = domain;
+    if (q5) {
+      var extra = note || (domain ? "Please include a review related to " + domain + "." : "");
+      if (extra && q5.value.indexOf(extra) === -1) {
+        q5.value = q5.value.trim() ? q5.value.trim() + "\n" + extra : extra;
+      }
+    }
+    var match = document.getElementById("match");
+    if (match) match.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function setupTabs() {
+    var tabs = [
+      { btn: document.getElementById("tabDomain"), panel: document.getElementById("panelDomain") },
+      { btn: document.getElementById("tabAi"), panel: document.getElementById("panelAi") }
+    ];
+    tabs.forEach(function (tab) {
+      tab.btn.addEventListener("click", function () {
+        tabs.forEach(function (other) {
+          var on = other === tab;
+          other.btn.setAttribute("aria-selected", on ? "true" : "false");
+          other.panel.hidden = !on;
+        });
+      });
+    });
+  }
+  setupTabs();
+
+  document.getElementById("runDomainCheck").addEventListener("click", function () {
+    var err = document.getElementById("domainError");
+    var box = document.getElementById("domainResult");
+    err.textContent = "";
+    box.classList.remove("show");
+    box.innerHTML = "";
+    var domain = normalizeDomain(document.getElementById("domainInput").value);
+    if (!domain) {
+      err.textContent = "Enter a public domain, for example company.com.";
+      return;
+    }
+    box.classList.add("show");
+    box.textContent = "Checking public DNS records for " + domain + "…";
+
+    Promise.all([
+      dohQuery(domain, "TXT"),
+      dohQuery("_dmarc." + domain, "TXT"),
+      dohQuery(domain, "CAA"),
+      dohQuery(domain, "A")
+    ]).then(function (results) {
+      var spf = txtValues(results[0]).filter(function (r) { return r.toLowerCase().indexOf("v=spf1") === 0; });
+      var dmarc = txtValues(results[1]).filter(function (r) { return r.toLowerCase().indexOf("v=dmarc1") === 0; });
+      var policy = null;
+      if (dmarc.length) {
+        var m = dmarc[0].match(/(?:^|;)\s*p\s*=\s*([a-z]+)/i);
+        policy = m ? m[1].toLowerCase() : null;
+      }
+      var caa = (results[2].Answer || []).filter(function (a) { return a.type === 257; });
+      var dnssec = !!results[3].AD;
+
+      var points = 0;
+      var rows = [];
+      if (spf.length) { points += 25; rows.push(["SPF", "Found", spf[0]]); }
+      else { rows.push(["SPF", "Not found", "No SPF record was published for this domain."]); }
+
+      if (!dmarc.length) {
+        rows.push(["DMARC", "Not found", "No DMARC record was found at _dmarc." + domain + "."]);
+      } else if (policy === "reject") {
+        points += 30; rows.push(["DMARC", "p=reject", dmarc[0]]);
+      } else if (policy === "quarantine") {
+        points += 22; rows.push(["DMARC", "p=quarantine", dmarc[0]]);
+      } else if (policy === "none") {
+        points += 12; rows.push(["DMARC", "p=none", "A DMARC record exists, but the policy is monitor-only."]);
+      } else {
+        points += 8; rows.push(["DMARC", "Present", dmarc[0]]);
+      }
+
+      if (caa.length) { points += 20; rows.push(["CAA", "Found", caa.map(function (a) { return a.data; }).join("; ")]); }
+      else { rows.push(["CAA", "Not found", "No CAA record was published."]); }
+
+      if (dnssec) { points += 25; rows.push(["DNSSEC", "Authenticated", "The public resolver marked the answer as DNSSEC-authenticated."]); }
+      else { rows.push(["DNSSEC", "Not authenticated", "The public resolver did not set the DNSSEC authenticated flag."]); }
+
+      var grade = gradeFromScore(points);
+      var list = rows.map(function (r) {
+        return "<li><strong>" + escapeHtml(r[0]) + " · " + escapeHtml(r[1]) + "</strong><span>" + escapeHtml(r[2]) + "</span></li>";
+      }).join("");
+      box.innerHTML =
+        '<div class="grade-line"><div class="grade-badge">' + grade + '</div><div><strong>' + escapeHtml(domain) + '</strong><div class="hint">Public DNS snapshot score ' + points + ' / 100. This grade covers SPF, DMARC, CAA, and DNSSEC only.</div></div></div>' +
+        '<ul class="snap-list">' + list + '</ul>' +
+        '<p class="note">Passive, public-data-only snapshot. Not an authorized penetration test or AI prompt-injection audit. Post-quantum TLS and security headers are not visible from browser DNS lookups.</p>' +
+        '<p style="margin-top:12px"><button class="btn btn-accent" type="button" id="domainCta">Want the full Post-Quantum TLS + AI Security Review? Request a Free Match</button></p>' +
+        '<div id="apiExtra"></div>';
+      document.getElementById("domainCta").addEventListener("click", function () {
+        prefillMatch(domain, "Interested in a full post-quantum TLS and AI security review for " + domain + ".");
+      });
+
+      if (SCORECARD_API_URL) {
+        fetch(SCORECARD_API_URL + (SCORECARD_API_URL.indexOf("?") === -1 ? "?" : "&") + "domain=" + encodeURIComponent(domain), { headers: { Accept: "application/json" } })
+          .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("API error")); })
+          .then(function (payload) {
+            var extra = document.getElementById("apiExtra");
+            if (!extra) return;
+            extra.innerHTML = "<p class=\"hint\">Full passive report score: " + escapeHtml(String(payload.score != null ? payload.score : "received")) + (payload.grade ? " · Grade " + escapeHtml(String(payload.grade)) : "") + "</p>";
+          })
+          .catch(function () {
+            var extra = document.getElementById("apiExtra");
+            if (extra) extra.innerHTML = "<p class=\"hint\">The optional full-report service did not respond. The DNS snapshot above is still shown.</p>";
+          });
+      }
+    }).catch(function () {
+      box.classList.add("show");
+      box.textContent = "";
+      err.textContent = "The public DNS lookup could not be completed. Try again in a moment.";
+    });
+  });
+
+  document.getElementById("aiRiskForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var err = document.getElementById("aiError");
+    var box = document.getElementById("aiResult");
+    err.textContent = "";
+    var ids = ["ai1", "ai2", "ai3", "ai4", "ai5", "ai6"];
+    var total = 0;
+    for (var i = 0; i < ids.length; i++) {
+      var v = document.getElementById(ids[i]).value;
+      if (v === "") {
+        err.textContent = "Please answer all six questions.";
+        box.classList.remove("show");
+        return;
+      }
+      total += Number(v);
+    }
+    var level = total <= 3 ? "Low" : (total <= 7 ? "Moderate" : "High");
+    var cls = level === "Low" ? "risk-low" : (level === "Moderate" ? "risk-moderate" : "risk-high");
+    var next = {
+      Low: "Your answers suggest fewer exposed AI actions. Keep approval gates in place and revisit this if you connect AI to email, CRM, or customer data.",
+      Moderate: "Your answers suggest some AI access or missing checks. A short authorized review can confirm permissions, approval steps, and whether prompt-injection testing is worth scheduling.",
+      High: "Your answers suggest AI tools may reach sensitive data or take actions without enough review. Consider an authorized AI security review before expanding those connections. This self-assessment is not proof of a vulnerability."
+    };
+    box.classList.add("show");
+    box.innerHTML =
+      '<p><strong class="' + cls + '">AI &amp; Quantum Risk Score: ' + level + '</strong></p>' +
+      '<p>' + next[level] + '</p>' +
+      '<p class="note">Self-reported answers only. This is not a technical scan, penetration test, or prompt-injection audit, and it does not prove that an attack would succeed or fail.</p>' +
+      '<p style="margin-top:12px"><button class="btn btn-accent" type="button" id="aiCta">Request a Free Match</button></p>';
+    document.getElementById("aiCta").addEventListener("click", function () {
+      prefillMatch("", "AI & Quantum Risk self-assessment result: " + level + ".");
+    });
+  });
+
 })();
 </script>
 </body>
