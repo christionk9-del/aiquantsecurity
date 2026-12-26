@@ -6,11 +6,11 @@ This repository hosts the static site on GitHub Pages.
 
 Preview (before the custom domain is connected): https://christionk9-del.github.io/aiquantsecurity/
 
-No `CNAME` file is committed yet, so the `github.io` preview works over HTTPS before AiQuantSecurity.com is registered.
+No `CNAME` file is committed yet, so the `github.io` preview works over HTTPS until a domain is purchased and connected. Christion is buying a domain. Do not change the live `github.io` addresses until the purchased name is confirmed.
 
 ## Connect a custom domain
 
-The steps below use AiQuantSecurity.com, which was chosen before the business was renamed. Replace it if a new domain is picked.
+AiQuantSecurity.com was chosen before the business was renamed. Use the domain that is actually purchased. Do not point DNS or add a custom domain until that name is confirmed.
 
 Do this only after the domain is purchased. At the domain registrar, create these DNS records:
 
@@ -25,13 +25,13 @@ Do this only after the domain is purchased. At the domain registrar, create thes
 Then:
 
 1. In the repository, open **Settings → Pages**.
-2. Under **Custom domain**, enter `aiquantsecurity.com` and save. GitHub adds a `CNAME` file at that point.
+2. Under **Custom domain**, enter the purchased domain and save. GitHub adds a `CNAME` file at that point.
 3. After DNS checks pass, turn on **Enforce HTTPS**.
 4. In `index.html`, change the three `github.io` addresses near the top to the new domain, so link previews keep working.
 
 ## Match form
 
-The match form sends answers to Formspree, using `FORMSPREE_ENDPOINT` in `index.html`. If sending fails, the visitor can still copy the answers or email them. If the way answers are stored or shared changes, update the privacy note under the form.
+The match form sends answers to Formspree, using `FORMSPREE_ENDPOINT` in `index.html`. If sending fails, the visitor can still copy the answers or email them. The privacy note is the `#privacy` section of `index.html`. If the way answers are stored or shared changes, update that note and the short note under the form.
 
 
 ## Free public snapshot lead magnet

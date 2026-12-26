@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-26 17:20 UTC, Grok
+
+Added a plain-English privacy section to `index.html`, linked from the match form, Contact and the footer. The note covers the domain check, the self-assessment, Formspree, GitHub Pages, email, sharing, and deletion. It says it is not legal advice. Also updated the README so a custom domain is not connected until the purchased name is confirmed, and recorded the Formspree and privacy facts in `docs/BRIEF.md`.
+
+**Tested:** unit tests, and the privacy section, form note and footer link in a browser. No form was submitted.
+
 ## 2026-12-26 17:14 UTC, Claude
 
 Connected the match form in `index.html` to Formspree with the address Christion supplied. The button now says "Send my answers", and a note under it explains how answers are used, stored and deleted. The button is locked while sending, to prevent duplicates.
