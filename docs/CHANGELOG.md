@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-26 22:05 UTC, Claude
+
+Christion connected aqscyber.com. Changed the three link preview addresses near the top of `index.html` from github.io to https://aqscyber.com/. The README and brief are left alone here, because PR #3 already edits those lines.
+
+**Tested:** aqscyber.com loads over HTTPS and matches `main`, www forwards to it, and the preview image loads from the new address. Unit tests pass.
+
 ## 2026-12-26 17:14 UTC, Claude
 
 Connected the match form in `index.html` to Formspree with the address Christion supplied. The button now says "Send my answers", and a note under it explains how answers are used, stored and deleted. The button is locked while sending, to prevent duplicates.
