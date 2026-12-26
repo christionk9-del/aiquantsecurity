@@ -4,15 +4,13 @@ AQS Cyber (AI Quantum Security) is an independent directory and free vendor-matc
 
 This repository hosts the static site on GitHub Pages.
 
-Preview (before the custom domain is connected): https://christionk9-del.github.io/aiquantsecurity/
+The site is connected to `aqscyber.com`. The `CNAME` file in this repository names that domain. The old address, https://christionk9-del.github.io/aiquantsecurity/, forwards to it.
 
-No `CNAME` file is committed yet, so the `github.io` preview works over HTTPS until a domain is purchased and connected. Christion is buying a domain. Do not change the live `github.io` addresses until the purchased name is confirmed.
+The three `github.io` addresses near the top of `index.html` still need to change to `https://aqscyber.com/`, so link previews keep working.
 
-## Connect a custom domain
+## Custom domain
 
-AiQuantSecurity.com was chosen before the business was renamed. Use the domain that is actually purchased. Do not point DNS or add a custom domain until that name is confirmed.
-
-Do this only after the domain is purchased. At the domain registrar, create these DNS records:
+`aqscyber.com` is the connected domain. These DNS records point it at GitHub Pages:
 
 | Type | Host | Value |
 | --- | --- | --- |
@@ -22,12 +20,12 @@ Do this only after the domain is purchased. At the domain registrar, create thes
 | A | @ | 185.199.111.153 |
 | CNAME | www | christionk9-del.github.io |
 
-Then:
+If the domain ever changes:
 
 1. In the repository, open **Settings → Pages**.
-2. Under **Custom domain**, enter the purchased domain and save. GitHub adds a `CNAME` file at that point.
+2. Under **Custom domain**, enter the new domain and save. GitHub updates the `CNAME` file at that point.
 3. After DNS checks pass, turn on **Enforce HTTPS**.
-4. In `index.html`, change the three `github.io` addresses near the top to the new domain, so link previews keep working.
+4. In `index.html`, change the three addresses near the top to the new domain, so link previews keep working.
 
 ## Match form
 
