@@ -2,6 +2,10 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-26 01:46 UTC, Claude
+
+Added a soft dark blur behind the small captions on the opening screen of `index.html`, and made their text white, so they are easier to read. Checked in a browser at four screen sizes.
+
 ## 2026-12-26 01:44 UTC, Claude
 
 **Changed in `index.html`**, as Christion asked:
