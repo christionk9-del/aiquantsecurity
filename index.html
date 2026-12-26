@@ -26,6 +26,7 @@
     --ink: #fff; --bone: #d9d9d9; --muted: #a3a8ad;
     --yellow: #d8d66b; --red: #f0776c; --teal: #5cc0b1;
     --pad: clamp(20px, 5vw, 72px);
+    --foot: max(22px, env(safe-area-inset-bottom)); /* gap below the corner buttons */
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 84px; }
@@ -50,7 +51,7 @@
   .site nav a, .bar, .notes { text-transform: uppercase; }
   .site nav a { text-decoration: none; font-size: .9rem; }
   .site nav a:hover { color: var(--yellow); }
-  .corner { position: fixed; z-index: 6; inset: auto var(--pad) max(22px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; pointer-events: none; }
+  .corner { position: fixed; z-index: 6; inset: auto var(--pad) var(--foot); display: flex; justify-content: space-between; pointer-events: none; }
   .corner > * { pointer-events: auto; }
   .corner button { width: 52px; height: 52px; padding: 0; display: grid; place-items: center; }
   .corner svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.3; }
@@ -76,7 +77,7 @@
   .notes p::before { content: ""; position: absolute; z-index: -1; inset: -22px -30px; background: rgb(8 9 10 / .66); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
     --fade: linear-gradient(90deg, transparent, rgb(0 0 0 / .5) 16px, #000 34px calc(100% - 34px), rgb(0 0 0 / .5) calc(100% - 16px), transparent), linear-gradient(transparent, rgb(0 0 0 / .5) 12px, #000 25px calc(100% - 25px), rgb(0 0 0 / .5) calc(100% - 12px), transparent);
     -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in; mask-image: var(--fade); mask-composite: intersect; }
-  .hero h1 { position: absolute; z-index: 1; right: calc(var(--pad) + 8px); top: 104px; writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 400; font-size: min(29vw, 15.5svh); line-height: .86; letter-spacing: -.055em; color: var(--bone); white-space: nowrap; }
+  .hero h1 { position: absolute; z-index: 1; right: calc(var(--pad) + 8px); top: 104px; writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 400; /* Fits between the top bar and the corner button. The name is about 4.7em long. */ font-size: clamp(36px, (100svh - 104px - 52px - 20px - var(--foot)) / 4.7, 29vw); line-height: .86; letter-spacing: -.055em; color: var(--bone); white-space: nowrap; }
 
   /* Statement */
   .bar { display: flex; justify-content: space-between; gap: 12px; font-size: clamp(.84rem, 4.2vw, 1.02rem); white-space: nowrap; letter-spacing: -.01em; padding-top: 26px; }

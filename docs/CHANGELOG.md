@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-26 22:29 UTC, Claude
+
+Fixed the "A" in the large sideways name being covered by the Free scan button in browsers with a bottom toolbar, which Christion reported from a phone. The name in `index.html` is now sized from the space above the button.
+
+**Tested:** no overlap at eight screen sizes in Chromium, including one matching the reported phone and toolbar. The wide desktop layout is unchanged. Unit tests pass.
+
 ## 2026-12-26 22:05 UTC, Claude
 
 Christion connected aqscyber.com. Changed the three link preview addresses near the top of `index.html` from github.io to https://aqscyber.com/. The README and brief are left alone here, because PR #3 already edits those lines.
