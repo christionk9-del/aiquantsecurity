@@ -2,6 +2,10 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-26 01:47 UTC, Claude
+
+The dark blur behind the opening screen captions in `index.html` now fades out on all sides instead of ending in a hard box. Checked in Chromium at four screen sizes.
+
 ## 2026-12-26 01:46 UTC, Claude
 
 Added a soft dark blur behind the small captions on the opening screen of `index.html`, and made their text white, so they are easier to read. Checked in a browser at four screen sizes.
