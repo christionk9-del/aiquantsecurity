@@ -27,6 +27,7 @@ Then:
 1. In the repository, open **Settings → Pages**.
 2. Under **Custom domain**, enter `aiquantsecurity.com` and save. GitHub adds a `CNAME` file at that point.
 3. After DNS checks pass, turn on **Enforce HTTPS**.
+4. In `index.html`, change the three `github.io` addresses near the top to the new domain, so link previews keep working.
 
 ## Connect Formspree (2 steps)
 

@@ -2,6 +2,10 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-26 16:07 UTC, Claude
+
+Added `social-preview.png` (1200 by 630, with the logo) and the link preview tags in `index.html`. The tags use the GitHub Pages address, so they must change when a custom domain is connected. The README has the step. Not tested in real apps, because the site is not live yet.
+
 ## 2026-12-26 01:47 UTC, Claude
 
 The dark blur behind the opening screen captions in `index.html` now fades out on all sides instead of ending in a hard box. Checked in Chromium at four screen sizes.
