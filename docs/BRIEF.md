@@ -5,6 +5,7 @@ Source: the handoff written by Grok and passed on by Christion on 2026-12-25. Th
 ## Decided
 
 - **Business:** AQS Cyber, short for AI Quantum Security (renamed from AiQuant Security on 2026-12-25), operated by KirkCapital LLC. An independent directory and referral service. It qualifies prospects and introduces them to specialist firms, who do the technical work. It may earn a referral fee, which is always disclosed.
+- **Founder:** Christion Kirkley, a US Navy veteran who builds AI agents.
 - **Services:** AI security reviews (including prompt injection and AI agents). Post-quantum readiness is by request until a partner is signed.
 - **Customers:** small and mid-sized businesses whose AI tools connect to email, documents or customer records, starting with accounting and finance firms and SaaS companies.
 - **Lead magnet:** a free scan that uses public information only, plus a self-assessment the visitor fills in.

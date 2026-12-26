@@ -2,6 +2,16 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-26 01:44 UTC, Claude
+
+**Changed in `index.html`**, as Christion asked:
+
+- The menu button moved from the bottom corner to the top left.
+- Added About us (founded by a US Navy veteran, how referrals and fees work) and Contact us. Both are in the menu. The footer also mentions the Navy veteran founder.
+- Do not add rank, dates, Navy logos or a "certified veteran-owned" claim unless Christion supplies it.
+
+**Tested:** menu, links, search and layout in a browser at four screen sizes.
+
 ## 2026-12-26 00:18 UTC, Claude
 
 The copyright line on the opening screen of `index.html` now names AQS Cyber instead of KirkCapital LLC, as Christion asked. The footer still says the site is operated by KirkCapital LLC. Text change only.
