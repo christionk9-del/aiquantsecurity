@@ -2,6 +2,10 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-26 00:18 UTC, Claude
+
+The copyright line on the opening screen of `index.html` now names AQS Cyber instead of KirkCapital LLC, as Christion asked. The footer still says the site is operated by KirkCapital LLC. Text change only.
+
 ## 2026-12-25 23:57 UTC, Claude
 
 **Redesigned `index.html`** in the dark style Christion chose from screenshots: charcoal and black, off-white type, oversized name, thin square boxes, and yellow, red and teal points. The artwork, logo and wording are original.
