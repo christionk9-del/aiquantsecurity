@@ -134,7 +134,7 @@
   .empty { display: none; padding: 24px 0; }
 
   .brief { white-space: pre-wrap; overflow-wrap: anywhere; font: .92rem/1.5 ui-monospace, Menlo, monospace; background: var(--black); padding: 20px; margin: 18px 0; max-height: 520px; overflow: auto; }
-  .brief-actions { display: flex; flex-wrap: wrap; gap: 12px; } .status { margin-top: 12px; }
+  .brief-actions { display: flex; flex-wrap: wrap; gap: 12px; } .status { margin-top: 12px; } .status:empty { display: none; } #sendStatus { color: var(--ink); font-size: 1.15rem; }
   .disclosure { margin-top: 26px; }
   .facts { list-style: none; padding: 0; } .facts li { border-top: 1px solid var(--line); padding: 20px 0; } .facts strong { display: block; font-weight: 400; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); margin-bottom: 6px; }
   .mail { display: inline-block; color: var(--ink); font-size: clamp(1.1rem, 4.6vw, 2.6rem); letter-spacing: -.03em; line-height: 1.2; overflow-wrap: anywhere; margin-bottom: 40px; }
@@ -334,7 +334,7 @@
       <div class="wrap">
         <div class="bar"><span>Get matched</span><span>{ D }</span><span>Free</span></div>
         <h2>Five questions to find the right specialist</h2>
-        <p class="section-lead">Your answers become a brief that you can copy or email to us.</p>
+        <p class="section-lead">Your answers are sent to AQS Cyber. You also get a copy to keep.</p>
         <div class="form-layout">
           <form class="card" id="matchForm" novalidate>
             <div class="row-2">
@@ -381,15 +381,17 @@
             </p>
 
             <div style="margin-top:16px">
-              <button class="btn btn-primary" type="submit">Generate my match brief</button>
+              <button class="btn btn-primary" type="submit">Send my answers</button>
             </div>
+            <p class="status" id="sendStatus" role="status"></p>
+            <p class="hint" style="margin-top:14px">We use your answers to reply and find a suitable provider, and we ask you before sharing them with one. Formspree, a form service, delivers and stores them for us. To have them deleted, <a href="#contact">contact us</a>. Please leave out passwords and customer records.</p>
             <p class="error" id="formError" role="alert"></p>
           </form>
 
           <aside class="card" aria-live="polite">
-            <h3>Your brief</h3>
-            <p class="hint">The brief appears here after you submit the form.</p>
-            <pre class="brief" id="briefOut">No brief yet.</pre>
+            <h3>Your copy</h3>
+            <p class="hint">A copy of your answers appears here after you send the form.</p>
+            <pre class="brief" id="briefOut">Nothing sent yet.</pre>
             <div class="brief-actions">
               <button class="btn btn-ghost" type="button" id="copyBrief" disabled>Copy Brief</button>
               <a class="btn btn-accent" id="mailtoBrief" href="mailto:christion.kirkley@kirkcapital.biz" aria-disabled="true">Email brief</a>
@@ -445,7 +447,7 @@
   var CONTACT_EMAIL = "christion.kirkley@kirkcapital.biz";
 
   // Formspree endpoint. Leave empty until the form is created. Example: https://formspree.io/f/YOUR_FORM_ID
-  var FORMSPREE_ENDPOINT = "";
+  var FORMSPREE_ENDPOINT = "https://formspree.io/f/xkjbkqvd";
 
   document.querySelectorAll("[data-brand]").forEach(function (el) {
     el.textContent = BRAND_NAME;
@@ -555,6 +557,7 @@
   var mailBtn = document.getElementById("mailtoBrief");
   var formError = document.getElementById("formError");
   var copyStatus = document.getElementById("copyStatus");
+  var sendStatus = document.getElementById("sendStatus");
   var latestBrief = "";
 
   function val(id) {
@@ -599,6 +602,7 @@
     event.preventDefault();
     formError.textContent = "";
     copyStatus.textContent = "";
+    sendStatus.textContent = "";
 
     var required = ["fullName", "company", "email", "q1", "q2", "q3", "q4", "q5"];
     for (var i = 0; i < required.length; i++) {
@@ -623,7 +627,9 @@
     mailBtn.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
 
     if (FORMSPREE_ENDPOINT) {
-      copyStatus.textContent = "Brief generated. Sending it now… You can still copy it or email it.";
+      var sendBtn = form.querySelector("button[type=submit]");
+      sendBtn.disabled = true;
+      sendStatus.textContent = "Sending your answers…";
       fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -643,14 +649,14 @@
           brief: latestBrief
         })
       }).then(function (res) {
-        copyStatus.textContent = res.ok
-          ? "Thank you. Your match brief was sent. You can still copy it or email it."
-          : "Your brief is ready, but it was not sent. Please use Copy Brief or Email brief.";
+        sendStatus.textContent = res.ok
+          ? "Thank you. Your answers were sent."
+          : "Your answers were not sent. Please use Email brief instead, or try again.";
       }).catch(function () {
-        copyStatus.textContent = "Your brief is ready, but it was not sent. Please use Copy Brief or Email brief.";
-      });
+        sendStatus.textContent = "Your answers were not sent. Please use Email brief instead, or try again.";
+      }).then(function () { sendBtn.disabled = false; });
     } else {
-      copyStatus.textContent = "Brief generated. Copy it or email it — this page does not send it by itself.";
+      sendStatus.textContent = "Brief generated. Copy it or email it — this page does not send it by itself.";
     }
   });
 

@@ -29,18 +29,9 @@ Then:
 3. After DNS checks pass, turn on **Enforce HTTPS**.
 4. In `index.html`, change the three `github.io` addresses near the top to the new domain, so link previews keep working.
 
-## Connect Formspree (2 steps)
+## Match form
 
-The intake form works without Formspree: it builds a brief with **Copy Brief** and a pre-filled email to christion.kirkley@kirkcapital.biz.
-
-1. Create a free form at [Formspree](https://formspree.io/) and set the notification email to christion.kirkley@kirkcapital.biz. Copy the form endpoint, which looks like `https://formspree.io/f/YOUR_FORM_ID`.
-2. In `index.html`, find this line near the top of the `<script>` and paste the endpoint between the quotes:
-
-```js
-var FORMSPREE_ENDPOINT = "";
-```
-
-Commit the change. When the endpoint is set, submitting the 5-question form sends the brief to Formspree as JSON and still shows Copy Brief and the email button as a fallback.
+The match form sends answers to Formspree, using `FORMSPREE_ENDPOINT` in `index.html`. If sending fails, the visitor can still copy the answers or email them. If the way answers are stored or shared changes, update the privacy note under the form.
 
 
 ## Free public snapshot lead magnet

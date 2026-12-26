@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-26 17:14 UTC, Claude
+
+Connected the match form in `index.html` to Formspree with the address Christion supplied. The button now says "Send my answers", and a note under it explains how answers are used, stored and deleted. The button is locked while sending, to prevent duplicates.
+
+**Tested:** success, rejection and no connection in a browser with a stand-in for Formspree. No real submission was sent.
+
 ## 2026-12-26 16:07 UTC, Claude
 
 Added `social-preview.png` (1200 by 630, with the logo) and the link preview tags in `index.html`. The tags use the GitHub Pages address, so they must change when a custom domain is connected. The README has the step. Not tested in real apps, because the site is not live yet.
