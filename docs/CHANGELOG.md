@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-27 19:53 UTC, Claude
+
+Replaced the "100 / 100, Grade A" claim in the hardening section of `index.html` with a list of settings, as Christion asked. The claim was wrong: our scanner gives the Content-Security-Policy 3 of 6, so the most the site can score is 97. TLS 1.3 and post-quantum key exchange are left off the list, because they could not be confirmed from here.
+
+**Tested:** each listed DNS record and header was checked on the live domain. The page, scan and form were checked in a browser with stand-ins. Unit tests pass.
+
 ## 2026-12-27 19:42 UTC, Claude
 
 Merged the new Quick-Fix Hardening section from `main` into this branch. Shortened its top labels, because they made phones scroll sideways. The privacy note now says Cloudflare delivers the site.
