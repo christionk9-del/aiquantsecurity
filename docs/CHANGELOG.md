@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-27 19:42 UTC, Claude
+
+Merged the new Quick-Fix Hardening section from `main` into this branch. Shortened its top labels, because they made phones scroll sideways. The privacy note now says Cloudflare delivers the site.
+
+**Tested:** no sideways scrolling at 320, 390, 1010 and 1440 pixels. The scan and form work with stand-ins. Unit tests pass. No real form was sent.
+
 ## 2026-12-27 19:40 UTC, Claude
 
 Changed the public contact address in `index.html` and `passive_scorecard.py` to christion@aqscyber.com, as Christion asked. The privacy note now says Porkbun forwards that mail. Also merged PR #3 into this branch, after checking that the four review fixes are correct, and removed a README line that was out of date.
