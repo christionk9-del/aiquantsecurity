@@ -4,15 +4,11 @@ AQS Cyber (AI Quantum Security) is an independent directory and free vendor-matc
 
 This repository hosts the static site on GitHub Pages.
 
-Preview (before the custom domain is connected): https://christionk9-del.github.io/aiquantsecurity/
+The site is connected to `aqscyber.com`. The `CNAME` file in this repository names that domain. The old address, https://christionk9-del.github.io/aiquantsecurity/, forwards to it.
 
-No `CNAME` file is committed yet, so the `github.io` preview works over HTTPS before AiQuantSecurity.com is registered.
+## Custom domain
 
-## Connect a custom domain
-
-The steps below use AiQuantSecurity.com, which was chosen before the business was renamed. Replace it if a new domain is picked.
-
-Do this only after the domain is purchased. At the domain registrar, create these DNS records:
+`aqscyber.com` is the connected domain. These DNS records point it at GitHub Pages:
 
 | Type | Host | Value |
 | --- | --- | --- |
@@ -22,16 +18,16 @@ Do this only after the domain is purchased. At the domain registrar, create thes
 | A | @ | 185.199.111.153 |
 | CNAME | www | christionk9-del.github.io |
 
-Then:
+If the domain ever changes:
 
 1. In the repository, open **Settings → Pages**.
-2. Under **Custom domain**, enter `aiquantsecurity.com` and save. GitHub adds a `CNAME` file at that point.
+2. Under **Custom domain**, enter the new domain and save. GitHub updates the `CNAME` file at that point.
 3. After DNS checks pass, turn on **Enforce HTTPS**.
-4. In `index.html`, change the three `github.io` addresses near the top to the new domain, so link previews keep working.
+4. In `index.html`, change the three addresses near the top to the new domain, so link previews keep working.
 
 ## Match form
 
-The match form sends answers to Formspree, using `FORMSPREE_ENDPOINT` in `index.html`. If sending fails, the visitor can still copy the answers or email them. If the way answers are stored or shared changes, update the privacy note under the form.
+The match form sends answers to Formspree, using `FORMSPREE_ENDPOINT` in `index.html`. If sending fails, the visitor can still copy the answers or email them. The privacy note is the `#privacy` section of `index.html`. If the way answers are stored or shared changes, update that note and the short note under the form.
 
 
 ## Free public snapshot lead magnet

@@ -8,11 +8,23 @@ Fixed the "A" in the large sideways name being covered by the Free scan button i
 
 **Tested:** no overlap at eight screen sizes in Chromium, including one matching the reported phone and toolbar. The wide desktop layout is unchanged. Unit tests pass.
 
+## 2026-12-26 22:07 UTC, Grok
+
+Corrected the privacy wording after review. The note now says a checked domain can reach us if the visitor requests a match and sends the form, that the six self-assessment answers never leave the browser, and that we delete the copies we hold, including the Formspree copy. Also linked Cloudflare's privacy policy, said the site does not set cookies or use analytics, merged `main` so this branch includes the `aqscyber.com` `CNAME`, and updated the README and brief to match.
+
+**Tested:** unit tests, and the privacy section and form note in a browser. No form was submitted.
+
 ## 2026-12-26 22:05 UTC, Claude
 
 Christion connected aqscyber.com. Changed the three link preview addresses near the top of `index.html` from github.io to https://aqscyber.com/. The README and brief are left alone here, because PR #3 already edits those lines.
 
 **Tested:** aqscyber.com loads over HTTPS and matches `main`, www forwards to it, and the preview image loads from the new address. Unit tests pass.
+
+## 2026-12-26 17:20 UTC, Grok
+
+Added a plain-English privacy section to `index.html`, linked from the match form, Contact and the footer. The note covers the domain check, the self-assessment, Formspree, GitHub Pages, email, sharing, and deletion. It says it is not legal advice. Also updated the README so a custom domain is not connected until the purchased name is confirmed, and recorded the Formspree and privacy facts in `docs/BRIEF.md`.
+
+**Tested:** unit tests, and the privacy section, form note and footer link in a browser. No form was submitted.
 
 ## 2026-12-26 17:14 UTC, Claude
 
