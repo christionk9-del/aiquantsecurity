@@ -142,12 +142,31 @@
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   footer { margin-top: 130px; border-top: 1px solid var(--line); padding: 34px 0; color: var(--muted); } footer strong { font-weight: 400; color: var(--ink); } footer p { margin-top: 10px; max-width: 70ch; }
 
+  /* Quick-fix hardening offer */
+  .proof { display: grid; gap: 22px; align-items: center; background: var(--black); padding: clamp(22px, 4vw, 44px); margin-bottom: 64px; }
+  .proof-score { display: flex; gap: 20px; align-items: center; }
+  .proof-score .grade-badge { width: 104px; height: 104px; font-size: 4rem; }
+  .proof-score strong { display: block; font-weight: 400; color: var(--ink); font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.03em; line-height: 1.1; }
+  .proof-score span { color: var(--muted); }
+  .proof p { color: var(--bone); max-width: 70ch; }
+  .offer-grid { display: grid; gap: 48px; }
+  .offer .kicker { text-transform: uppercase; letter-spacing: .04em; font-size: .86rem; color: var(--yellow); }
+  .offer h3 { margin-top: 10px; }
+  .offer .price { color: var(--ink); font-size: clamp(2rem, 3.4vw, 2.8rem); letter-spacing: -.035em; line-height: 1.05; margin: 18px 0 4px; }
+  .offer .price-note { color: var(--muted); font-size: .98rem; }
+  .offer ul { list-style: none; padding: 0; margin-top: 20px; }
+  .offer li { border-top: 1px solid var(--line); padding: 12px 0; }
+  .offer-cta { margin-top: 56px; display: grid; gap: 22px; }
+  .offer-cta .actions { align-items: center; }
+
   @media (min-width: 760px) {
     .domain-row { grid-template-columns: 1fr auto; } .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .grid-2 { grid-template-columns: 1fr 1fr; } .form-layout { grid-template-columns: 1.35fr 1fr; align-items: start; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .proof { grid-template-columns: auto 1fr; gap: 40px; } .form-layout { grid-template-columns: 1.35fr 1fr; align-items: start; }
     .provider { grid-template-columns: 1fr 2fr; column-gap: 40px; } .provider > * { grid-column: 2; } .provider .meta, .provider h3 { grid-column: 1; } .provider .meta { grid-row: 2; } .provider h3 { grid-row: 1; } .provider .tags { grid-row: 2; } .provider p { grid-row: 1; }
   }
   @media (min-width: 1000px) {
+    .offer-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
     .site nav { display: flex; }
     .hero h1 { writing-mode: horizontal-tb; transform: none; top: auto; right: auto; left: calc(var(--pad) - .05em); bottom: 96px; font-size: min(18.6vw, 46svh); }
     .notes { display: flex; gap: 44px; }
@@ -160,7 +179,7 @@
   <!-- Brand name: change BRAND_NAME in the script, the <title>, the top bar and the <h1>. -->
   <header class="site">
     <div class="lead"><button class="icon" type="button" id="openMenu" aria-label="Open menu"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M1 5h24M1 13h24M1 21h24"/></svg></button><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 24 13 13 24 2 13Z M7.5 7.5 18.5 18.5 M18.5 7.5 7.5 18.5"/></svg><span data-brand>AQS Cyber</span></a></div>
-    <nav aria-label="Primary"><a href="#scorecard">Free scan</a><a href="#services">Services</a><a href="#directory">Directory</a><a href="#match">Get matched</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Primary"><a href="#scorecard">Free scan</a><a href="#services">Services</a><a href="#hardening">Hardening</a><a href="#directory">Directory</a><a href="#match">Get matched</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
 
   <div class="corner">
@@ -170,7 +189,7 @@
 
   <dialog id="menu" aria-label="Menu">
     <button class="icon" type="button" id="closeMenu" aria-label="Close menu"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="m4 4 18 18M22 4 4 22"/></svg></button>
-    <nav><a href="#scorecard"><span>A</span>Free scan</a><a href="#services"><span>B</span>Services</a><a href="#directory"><span>C</span>Directory</a><a href="#match"><span>D</span>Get matched</a><a href="#about"><span>E</span>About us</a><a href="#contact"><span>F</span>Contact us</a></nav>
+    <nav><a href="#scorecard"><span>A</span>Free scan</a><a href="#services"><span>B</span>Services</a><a href="#hardening"><span>+</span>Hardening</a><a href="#directory"><span>C</span>Directory</a><a href="#match"><span>D</span>Get matched</a><a href="#about"><span>E</span>About us</a><a href="#contact"><span>F</span>Contact us</a></nav>
   </dialog>
 
   <nav class="index" aria-label="Sections"><a href="#scorecard" aria-label="Free scan">A</a><a href="#services" aria-label="Services">B</a><a href="#directory" aria-label="Directory">C</a><a href="#match" aria-label="Get matched">D</a><a href="#about" aria-label="About us">E</a><a href="#contact" aria-label="Contact us">F</a></nav>
@@ -270,7 +289,7 @@
             </select>
 
             <div style="margin-top:16px">
-              <button class="btn btn-primary" type="submit">See my AI &amp; Quantum Risk Score</button>
+              <button class="btn btn-primary" type="submit">See my AI & Quantum Risk Score</button>
             </div>
             <p class="error" id="aiError" role="alert"></p>
           </form>
@@ -306,6 +325,72 @@
             </ul>
             <p class="note">By request only, until a post-quantum partner confirms terms.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="hardening">
+      <div class="wrap">
+        <div class="bar"><span>Quick-fix hardening</span><span>{ + }</span><span>Done by AQS Cyber</span></div>
+        <h2>Quick-Fix Public Security Hardening</h2>
+        <p class="section-lead">The free scorecard shows what the public can see about your domain. This paid service fixes those public settings for you: DNS and email authentication, TLS, and website security headers. It is public-layer hardening only. It is not a penetration test, a SOC, or an AI security review.</p>
+
+        <div class="proof">
+          <div class="proof-score">
+            <div class="grade-badge" aria-hidden="true">A</div>
+            <div><strong>100 / 100</strong><span>Grade A · aqscyber.com</span></div>
+          </div>
+          <p>Live proof: our own domain, aqscyber.com, scored <strong>100 / 100 (Grade A)</strong> on the same passive scorecard on December 27, 2026, with all 14 public checks passing, including TLS 1.3, hybrid post-quantum key exchange (X25519MLKEM768), DMARC <code>p=reject</code>, DNSSEC, the five core HTTP security headers, robots.txt AI crawler rules, and security.txt. A score describes public settings on that date. It is not a certification or a promise that a site cannot be breached.</p>
+        </div>
+
+        <div class="offer-grid">
+          <article class="card offer">
+            <p class="kicker">Small business</p>
+            <h3>SMB Quick-Fix Hardening</h3>
+            <p class="price">$850</p>
+            <p class="price-note">Flat, one-time · 1 domain</p>
+            <ul>
+              <li>Cloudflare setup in your own Cloudflare account, never ours.</li>
+              <li>Full (Strict) TLS with TLS 1.3 and hybrid post-quantum key exchange (X25519MLKEM768).</li>
+              <li>All 5 core HTTP security headers: HSTS, CSP, X-Content-Type-Options, X-Frame-Options, and Referrer-Policy.</li>
+              <li>CAA records and DNSSEC.</li>
+              <li>SPF, DKIM, and DMARC baseline, staged safely so active email is not disrupted.</li>
+              <li>robots.txt AI crawler rules and /.well-known/security.txt.</li>
+              <li>A verified before-and-after passive scorecard report.</li>
+            </ul>
+          </article>
+          <article class="card offer">
+            <p class="kicker">Established email</p>
+            <h3>Multi-Sender Staged DMARC Enforcement</h3>
+            <p class="price">$1,500–$3,500</p>
+            <p class="price-note">Scoped by number of email senders</p>
+            <ul>
+              <li>Guided rollout from <code>p=none</code> to <code>p=quarantine</code> to <code>p=reject</code>.</li>
+              <li>Covers Google Workspace or Microsoft 365 plus SaaS senders such as CRM, billing, and marketing tools.</li>
+              <li>Custom Content-Security-Policy tuning so the policy does not break your site.</li>
+              <li>Cutover planned for zero downtime.</li>
+            </ul>
+          </article>
+          <article class="card offer">
+            <p class="kicker">Optional</p>
+            <h3>Monthly Monitoring</h3>
+            <p class="price">$149<span style="font-size:1.1rem; letter-spacing:0"> / month</span></p>
+            <p class="price-note">Per domain</p>
+            <ul>
+              <li>Monthly passive scorecard re-checks.</li>
+              <li>DMARC aggregate report monitoring.</li>
+              <li>Alerts when DNS records or security headers drift.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="offer-cta">
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:christion@aqscyber.com?subject=Quick-Fix%20Security%20Hardening%20Inquiry">Ask about Quick-Fix Hardening</a>
+            <a class="btn" href="#scorecard">Run the free scorecard first</a>
+            <a class="btn" href="#match">Answer five questions</a>
+          </div>
+          <p class="note">Cloudflare is always configured inside the client's own Cloudflare account. Hardening covers public DNS, email authentication, TLS, and website headers only. It is not a penetration test and cannot guarantee that a breach or prompt injection will never happen. If you need deeper security work, we can introduce a specialist provider, and we may receive a referral fee from that provider if you hire them.</p>
         </div>
       </div>
     </section>
@@ -413,7 +498,7 @@
             <p>AI tools now read company email, open documents and take actions. Many businesses don't know what those tools can reach, or who to ask. We help you describe the problem in plain English and introduce you to a specialist who can test and fix it.</p>
           </div>
           <ul class="facts">
-            <li><strong>We introduce, specialists deliver</strong>We do not perform the security work ourselves. You choose the provider and contract with them directly.</li>
+            <li><strong>We introduce, specialists deliver</strong>For AI security and post-quantum reviews, we introduce a specialist, and you choose the provider and contract with them directly. Quick-Fix Public Security Hardening is the one service AQS Cyber does itself.</li>
             <li><strong>We say how we are paid</strong>Matching is free for you. We may receive a referral fee from a provider if you hire them.</li>
             <li><strong>We promise only what is true</strong>No invented ratings, and no claims of complete protection.</li>
           </ul>
@@ -536,7 +621,7 @@
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function (ch) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+      return ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" })[ch];
     });
   }
 
@@ -926,7 +1011,7 @@
     };
     box.classList.add("show");
     box.innerHTML =
-      '<p><strong class="' + cls + '">AI &amp; Quantum Risk Score: ' + level + '</strong></p>' +
+      '<p><strong class="' + cls + '">AI & Quantum Risk Score: ' + level + '</strong></p>' +
       '<p>' + next[level] + '</p>' +
       '<p class="note">Self-reported answers only. This is not a technical scan, penetration test, or prompt-injection audit, and it does not prove that an attack would succeed or fail.</p>' +
       '<p style="margin-top:12px"><button class="btn btn-accent" type="button" id="aiCta">Request a Free Match</button></p>';
