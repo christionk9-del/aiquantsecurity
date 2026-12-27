@@ -1,6 +1,6 @@
 # AQS Cyber
 
-AQS Cyber (AI Quantum Security) is an independent directory and free vendor-matching site for AI security (prompt injection and AI agent defense) and post-quantum readiness.
+AQS Cyber (AI Quantum Security) provides AI security (prompt injection and AI agent defense) and post-quantum readiness services through its own team and partner network.
 
 This repository hosts the static site on GitHub Pages.
 
@@ -25,9 +25,9 @@ If the domain ever changes:
 3. After DNS checks pass, turn on **Enforce HTTPS**.
 4. In `index.html`, change the three addresses near the top to the new domain, so link previews keep working.
 
-## Match form
+## Contact form
 
-The match form sends answers to Formspree, using `FORMSPREE_ENDPOINT` in `index.html`. If sending fails, the visitor can still copy the answers or email them. The privacy note is the `#privacy` section of `index.html`. If the way answers are stored or shared changes, update that note and the short note under the form.
+The form sends answers to Formspree, using `FORMSPREE_ENDPOINT` in `index.html`. If sending fails, the visitor can still copy the answers or email them. The privacy note is the `#privacy` section of `index.html`. If the way answers are stored or shared changes, update that note and the short note under the form.
 
 
 ## Free public snapshot lead magnet
@@ -36,7 +36,7 @@ The homepage includes **Free Public Security Snapshot & AI Risk Scorecard**.
 
 - **Instant Public Domain Check** runs in the browser with public DNS-over-HTTPS lookups for SPF, DMARC, CAA, and DNSSEC. It does not scan the site, test ports, or probe AI systems.
 - **60-Second AI Agent Risk Self-Assessment** scores six answers the visitor gives about their own AI use. It is self-reported, not a technical test.
-- Both results can pre-fill the 5-question match form.
+- Both results can pre-fill the 5-question form.
 
 `SCORECARD_API_URL` in `index.html` is optional and empty by default. Set it only if `passive_scorecard.py` is later hosted behind an API that returns JSON with `score` and `grade`.
 

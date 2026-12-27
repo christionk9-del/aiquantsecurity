@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-27 23:10 UTC, Claude
+
+Christion decided that AQS Cyber and its partner network provide the services, so the site no longer describes itself as matching or an introducer. Changed the wording in `index.html`, `social-preview.png`, the link preview text, the report button in `passive_scorecard.py`, the README and the brief. The directory now says it is not a list of our partners. The partner-fee disclosure stays.
+
+**Tested:** scan, self-assessment and form in a browser with stand-ins, layout at four screen sizes, and unit tests. No real form was sent.
+
 ## 2026-12-27 19:53 UTC, Claude
 
 Replaced the "100 / 100, Grade A" claim in the hardening section of `index.html` with a list of settings, as Christion asked. The claim was wrong: our scanner gives the Content-Security-Policy 3 of 6, so the most the site can score is 97. TLS 1.3 and post-quantum key exchange are left off the list, because they could not be confirmed from here.

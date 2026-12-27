@@ -690,7 +690,7 @@ def render_html(data: dict) -> str:
     <div class="cta">
       <strong>Want the full Post-Quantum TLS + AI Security Review?</strong>
       <p>This snapshot cannot see how a company's AI tools handle hidden instructions, permissions, or approvals. An authorized review can.</p>
-      <p><a href="mailto:{CONTACT}?subject=Authorized%20review%20request%20for%20{urllib.parse.quote(data['domain'])}">Request a free match</a> · {html.escape(CONTACT)}</p>
+      <p><a href="mailto:{CONTACT}?subject=Authorized%20review%20request%20for%20{urllib.parse.quote(data['domain'])}">Request a review</a> · {html.escape(CONTACT)}</p>
     </div>
   </div>
 </body>

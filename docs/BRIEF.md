@@ -4,12 +4,12 @@ Source: the handoff written by Grok and passed on by Christion on 2026-12-25. Th
 
 ## Decided
 
-- **Business:** AQS Cyber, short for AI Quantum Security (renamed from AiQuant Security on 2026-12-25), operated by KirkCapital LLC. An independent directory and referral service. It qualifies prospects and introduces them to specialist firms, who do the technical work. It may earn a referral fee, which is always disclosed.
+- **Business:** AQS Cyber, short for AI Quantum Security (renamed from AiQuant Security on 2026-12-25), operated by KirkCapital LLC. AQS Cyber and its partner network provide the services (decided by Christion on 2026-12-27; before that it was a directory and referral service). Do not describe it as matching or as an introducer. It may earn a fee when a partner does the work, which is always disclosed. Clients are told who does the work before they agree. The directory is a public reference list, not a list of partners.
 - **Founder:** Christion Kirkley, a US Navy veteran who builds AI agents.
 - **Services:** AI security reviews (including prompt injection and AI agents). Post-quantum readiness is by request until a partner is signed.
 - **Customers:** small and mid-sized businesses whose AI tools connect to email, documents or customer records, starting with accounting and finance firms and SaaS companies.
 - **Lead magnet:** a free scan that uses public information only, plus a self-assessment the visitor fills in.
-- **Match form:** five questions with contact details and a referral-fee disclosure. Formspree delivers and stores the answers. The site asks before sharing them with a provider.
+- **Contact form:** five questions with contact details and a partner-fee disclosure. Formspree delivers and stores the answers. The site asks before sharing them with a partner.
 - **Hosting:** GitHub Pages, with Formspree for the form. No monthly cost.
 - **Domain:** aqscyber.com is connected. The `CNAME` file names that domain.
 - **Privacy note:** plain-English wording is on the site. It is not legal advice.
