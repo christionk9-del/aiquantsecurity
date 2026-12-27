@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-27 19:40 UTC, Claude
+
+Changed the public contact address in `index.html` and `passive_scorecard.py` to christion@aqscyber.com, as Christion asked. The privacy note now says Porkbun forwards that mail. Also merged PR #3 into this branch, after checking that the four review fixes are correct, and removed a README line that was out of date.
+
+**Tested:** links, form and layout in a browser with a stand-in for Formspree. DNS shows mail forwarding for the domain. No email or real form was sent.
+
 ## 2026-12-26 22:29 UTC, Claude
 
 Fixed the "A" in the large sideways name being covered by the Free scan button in browsers with a bottom toolbar, which Christion reported from a phone. The name in `index.html` is now sized from the space above the button.

@@ -35,7 +35,7 @@ import urllib.request
 import urllib.robotparser
 
 BRAND = "AQS Cyber"
-CONTACT = "christion.kirkley@kirkcapital.biz"
+CONTACT = "christion@aqscyber.com"
 UA = "AQSCyber-PublicSnapshot/1.0 (+passive public-data check)"
 DOH = "https://cloudflare-dns.com/dns-query"
 TIMEOUT = 12
