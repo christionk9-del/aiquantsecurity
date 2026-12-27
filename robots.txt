@@ -1,0 +1,32 @@
+# AQS Cyber (AiQuant Security) - https://aqscyber.com
+# Standard search indexing permitted; explicit AI training crawler policy below.
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
+Allow: /
