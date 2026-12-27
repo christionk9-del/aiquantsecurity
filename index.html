@@ -289,7 +289,7 @@
             </select>
 
             <div style="margin-top:16px">
-              <button class="btn btn-primary" type="submit">See my AI & Quantum Risk Score</button>
+              <button class="btn btn-primary" type="submit">See my AI &amp; Quantum Risk Score</button>
             </div>
             <p class="error" id="aiError" role="alert"></p>
           </form>
@@ -621,7 +621,7 @@
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function (ch) {
-      return ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" })[ch];
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': """, "'": "&#39;" })[ch];
     });
   }
 
@@ -1011,7 +1011,7 @@
     };
     box.classList.add("show");
     box.innerHTML =
-      '<p><strong class="' + cls + '">AI & Quantum Risk Score: ' + level + '</strong></p>' +
+      '<p><strong class="' + cls + '">AI &amp; Quantum Risk Score: ' + level + '</strong></p>' +
       '<p>' + next[level] + '</p>' +
       '<p class="note">Self-reported answers only. This is not a technical scan, penetration test, or prompt-injection audit, and it does not prove that an attack would succeed or fail.</p>' +
       '<p style="margin-top:12px"><button class="btn btn-accent" type="button" id="aiCta">Request a Free Match</button></p>';
