@@ -621,7 +621,7 @@
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function (ch) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&amp;quot;", "'": "&#39;" })[ch];
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&amp;amp;quot;", "'": "&#39;" })[ch];
     });
   }
 
