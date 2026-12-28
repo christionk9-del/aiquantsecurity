@@ -1,6 +1,6 @@
 # AQS Cyber
 
-AQS Cyber (AI Quantum Security) provides AI security (prompt injection and AI agent defense) and post-quantum readiness services through its own team and partner network.
+AQS Cyber (AI Quantum Security) provides AI security (prompt injection and AI agent defense) and post-quantum readiness services, with specialist partners as needed.
 
 This repository hosts the static site on GitHub Pages.
 
