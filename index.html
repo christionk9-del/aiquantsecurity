@@ -278,7 +278,7 @@
             </select>
 
             <div style="margin-top:16px">
-              <button class="btn btn-primary" type="submit">See my AI &amp; Quantum Risk Score</button>
+              <button class="btn btn-primary" type="submit">See my AI & Quantum Risk Score</button>
             </div>
             <p class="error" id="aiError" role="alert"></p>
           </form>
@@ -472,7 +472,7 @@
         <h2>Founded by a US Navy veteran</h2>
         <div class="grid-2 about">
           <div>
-            <p class="section-lead">AQS Cyber was started by Christion Kirkley, a US Navy veteran who builds AI agents. AQS stands for AI Quantum Security.</p>
+            <p class="section-lead">AQS Cyber was started by Christion Kirkley, a US Navy veteran who builds AI agents. AQS stands for AI Quantum Security. We're based in Huntsville, Alabama.</p>
             <p>AI tools now read company email, open documents and take actions. Many businesses don't know what those tools can reach, or who to ask. We explain the problem in plain English, then help you test and fix it, with specialist partners as needed.</p>
           </div>
           <ul class="facts">
@@ -524,7 +524,7 @@
 
   <footer>
     <div class="wrap">
-      <strong data-brand>AQS Cyber</strong> · AI Quantum Security · Founded by a US Navy veteran · Operated by KirkCapital LLC · <a href="mailto:christion@aqscyber.com">christion@aqscyber.com</a> · <a href="#privacy">Privacy</a>
+      <strong data-brand>AQS Cyber</strong> · AI Quantum Security · Founded by a US Navy veteran · Huntsville, Alabama · Operated by KirkCapital LLC · <a href="mailto:christion@aqscyber.com">christion@aqscyber.com</a> · <a href="#privacy">Privacy</a>
       <p>AI security and post-quantum services from AQS Cyber, with specialist partners as needed. We may earn a fee when a partner does the work.</p>
     </div>
   </footer>
@@ -547,7 +547,7 @@
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function (ch) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&" + "quot;", "'": "&#39;" })[ch];
+      return ({ "&": "&", "<": "<", ">": ">", '"': "&" + "quot;", "'": "&#39;" })[ch];
     });
   }
 
@@ -925,7 +925,7 @@
     };
     box.classList.add("show");
     box.innerHTML =
-      '<p><strong class="' + cls + '">AI &amp; Quantum Risk Score: ' + level + '</strong></p>' +
+      '<p><strong class="' + cls + '">AI & Quantum Risk Score: ' + level + '</strong></p>' +
       '<p>' + next[level] + '</p>' +
       '<p class="note">Self-reported answers only. This is not a technical scan, penetration test, or prompt-injection audit, and it does not prove that an attack would succeed or fail.</p>' +
       '<p style="margin-top:12px"><button class="btn btn-accent" type="button" id="aiCta">Request a Review</button></p>';
