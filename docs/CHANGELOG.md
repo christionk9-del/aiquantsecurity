@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-29 12:16 UTC, Claude
+
+Removed the directory of other companies and its search button from `index.html`, as Christion asked. Visitors now ask AQS Cyber when they need a specialist or tool. Hardening is now section C.
+
+**Tested:** scan, self-assessment, form and menu in a browser with stand-ins, layout at four screen sizes, and unit tests. No real form was sent.
+
 ## 2026-12-28 14:09 UTC, Claude
 
 Changed "our partner network" to "specialist partners as needed" in `index.html`, the link preview text, the README and the brief, as Christion chose.
