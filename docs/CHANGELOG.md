@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-30 02:29 UTC, Claude
+
+Recorded the location in the brief. Christion confirmed that AQS Cyber is based in Huntsville, Alabama. Commits febd7c7 and 53424ff added it to About and the footer of `index.html` on 2026-12-29 without a log entry.
+
+**Tested:** unit tests pass. The site itself is not changed here.
+
 ## 2026-12-29 12:16 UTC, Claude
 
 Removed the directory of other companies and its search button from `index.html`, as Christion asked. Visitors now ask AQS Cyber when they need a specialist or tool. Hardening is now section C.
