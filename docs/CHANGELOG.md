@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-31 21:34 UTC, Grok
+
+Added Circle Guard in `circle-guard/`, a free family safety app with circle location sharing, place alerts, SOS, Protect this drive crash checks, and copyable prompts for free Claude or Grok. It is separate from the AQS Cyber site and should not be merged onto `aqscyber.com`.
+
+**Tested:** `python3 -m unittest` in this repository. Circle Guard production build, create/join, map, SOS, crash check, places, and AI prompt copy in a browser. No real emergency message was sent.
+
 ## 2026-12-29 12:16 UTC, Claude
 
 Removed the directory of other companies and its search button from `index.html`, as Christion asked. Visitors now ask AQS Cyber when they need a specialist or tool. Hardening is now section C.
