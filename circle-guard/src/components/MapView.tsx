@@ -111,7 +111,7 @@ export default function MapView({ members, places, history, pickMode, onPick }: 
           fillOpacity: 0.9,
           weight: 2,
         })
-          .bindTooltip(`${member.name}${member.approximate ? " · approximate" : ""}`, {
+          .bindTooltip(plainLabel(`${member.name}${member.approximate ? " · approximate" : ""}`), {
             permanent: true,
             direction: "top",
             className: "member-label",
@@ -141,10 +141,17 @@ export default function MapView({ members, places, history, pickMode, onPick }: 
   return <div ref={nodeRef} className={`map ${pickMode ? "map-pick" : ""}`} />;
 }
 
+function plainLabel(value: string) {
+  const label = document.createElement("span");
+  label.textContent = value;
+  return label;
+}
+
 function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }

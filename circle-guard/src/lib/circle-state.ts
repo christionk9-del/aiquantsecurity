@@ -1,5 +1,5 @@
 import { sql } from "./db";
-import { bubblePoint } from "./geo";
+import { bubblePoint, clampName } from "./geo";
 import type { MemberRow } from "./auth";
 
 type CircleRow = { id: string; name: string; invite_code: string };
@@ -81,7 +81,7 @@ export async function loadCircleState(member: MemberRow) {
   return {
     me: {
       id: member.id,
-      name: member.display_name,
+      name: clampName(member.display_name, "Me"),
       role: member.role,
       sharingEnabled: member.sharing_enabled,
       bubbleMode: member.bubble_mode,
@@ -89,13 +89,19 @@ export async function loadCircleState(member: MemberRow) {
     },
     circle: {
       id: circle.id,
-      name: circle.name,
+      name: clampName(circle.name, "Family"),
       inviteCode: circle.invite_code,
     },
     members: members.map((row) => publicMember(row, member.id)),
-    places,
-    alerts,
-    drives,
+    places: places.map((place) => ({ ...place, name: clampName(place.name, "Place") })),
+    alerts: alerts.map((alert) => ({
+      ...alert,
+      display_name: clampName(alert.display_name, "Member"),
+    })),
+    drives: drives.map((drive) => ({
+      ...drive,
+      display_name: clampName(drive.display_name, "Member"),
+    })),
   };
 }
 
@@ -113,7 +119,7 @@ function publicMember(row: MemberRow, viewerId: string) {
   }
   return {
     id: row.id,
-    name: row.display_name,
+    name: clampName(row.display_name, "Member"),
     role: row.role,
     sharingEnabled: row.sharing_enabled,
     bubbleMode: row.bubble_mode,

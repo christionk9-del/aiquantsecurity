@@ -32,7 +32,9 @@ export function bubblePoint(lat: number, lng: number, memberId: string): { lat: 
 
 export function clampName(value: unknown, fallback = "Member"): string {
   const text = String(value ?? "")
-    .replace(/[<>]/g, "")
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N} .'\-]/gu, "")
+    .replace(/\s+/g, " ")
     .trim()
     .slice(0, 40);
   return text || fallback;

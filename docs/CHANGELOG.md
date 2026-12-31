@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-31 21:36 UTC, Grok
+
+Circle Guard now keeps member, circle, and place names as plain text on the map and in the circle lists. Names may use letters, numbers, spaces, apostrophes, periods, and hyphens.
+
+**Tested:** Circle Guard production build and lint, name sanitizer checks, and `python3 -m unittest`. No real emergency message was sent.
+
 ## 2026-12-31 21:34 UTC, Grok
 
 Added Circle Guard in `circle-guard/`, a free family safety app with circle location sharing, place alerts, SOS, Protect this drive crash checks, and copyable prompts for free Claude or Grok. It is separate from the AQS Cyber site and should not be merged onto `aqscyber.com`.
