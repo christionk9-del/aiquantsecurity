@@ -2,6 +2,12 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-31 22:21 UTC, Grok
+
+Renamed the family safety app from Circle Guard to Fam Alert, as Christion asked. The name changed on the welcome screen, the app header, the browser title, the home-screen name, and the share card.
+
+**Tested:** Fam Alert production build and lint, the welcome screen in a browser, and `python3 -m unittest`. No real emergency message was sent.
+
 ## 2026-12-31 21:36 UTC, Grok
 
 Circle Guard now keeps member, circle, and place names as plain text on the map and in the circle lists. Names may use letters, numbers, spaces, apostrophes, periods, and hyphens.

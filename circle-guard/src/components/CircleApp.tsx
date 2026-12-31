@@ -434,13 +434,13 @@ export default function CircleApp() {
     window.setTimeout(() => setCopied(""), 2000);
   }
 
-  if (!ready) return <main className="shell">Loading Circle Guard…</main>;
+  if (!ready) return <main className="shell">Loading Fam Alert…</main>;
 
   if (!token || !state) {
     return (
       <main className="shell welcome">
         <p className="eyebrow">Free family safety</p>
-        <h1>Circle Guard</h1>
+        <h1>Fam Alert</h1>
         <p className="lede">
           A free circle for live location, place alerts, SOS, and Protect this drive crash checks. No paid plan.
           Use free Claude or Grok to read alerts and plan the next step.
@@ -494,7 +494,7 @@ export default function CircleApp() {
       <header className="top">
         <div>
           <p className="eyebrow">{state.circle.name}</p>
-          <h1>Circle Guard</h1>
+          <h1>Fam Alert</h1>
         </div>
         <button className="sos" onClick={() => void sendAlert("sos")}>
           SOS
@@ -530,7 +530,7 @@ export default function CircleApp() {
             </button>
           </div>
           <p className="hint">
-            Sharing works while this page is open. Add Circle Guard to your home screen and keep it open during a
+            Sharing works while this page is open. Add Fam Alert to your home screen and keep it open during a
             drive. History stays 30 days, free.
           </p>
           <ul className="list">
@@ -557,7 +557,7 @@ export default function CircleApp() {
         <section className="panel card">
           <h2>Protect this drive</h2>
           <p>
-            Start this before you drive. Circle Guard watches speed and motion. If it thinks there was a crash
+            Start this before you drive. Fam Alert watches speed and motion. If it thinks there was a crash
             above about 25 mph, it asks if you are OK. If you do not answer, your circle gets your location.
           </p>
           <div className="stats">
@@ -745,7 +745,7 @@ export default function CircleApp() {
         <section className="panel card">
           <h2>Ask Claude or Grok</h2>
           <p>
-            Circle Guard does not need a paid AI key. Copy a prompt, then paste it into free Claude or free Grok.
+            Fam Alert does not need a paid AI key. Copy a prompt, then paste it into free Claude or free Grok.
             Do not paste anyone’s live location into a public chat unless you mean to share it.
           </p>
           <label>
@@ -793,7 +793,7 @@ export default function CircleApp() {
       {crashOpen ? (
         <div className="crash">
           <h2>Are you OK?</h2>
-          <p>Circle Guard thinks there may have been a crash. Your circle will be alerted in {crashLeft}s if you do not answer.</p>
+          <p>Fam Alert thinks there may have been a crash. Your circle will be alerted in {crashLeft}s if you do not answer.</p>
           <button onClick={() => void confirmOk()}>I’m OK</button>
           <button className="danger" onClick={() => void sendCrashAlert()}>
             Need help
@@ -822,18 +822,18 @@ function buildPrompt(kind: string, state: AppState | null, stats: DriveStats, pr
     .map((member) => `${member.name}: ${member.sharingEnabled ? "sharing" : "paused"}${member.driving ? ", driving" : ""}`)
     .join("; ");
   const header =
-    "You are helping a family use Circle Guard, a free safety app. Do not claim you can dispatch emergency services. If anyone may be hurt, tell them to call local emergency services first. Be calm, brief, and practical.";
+    "You are helping a family use Fam Alert, a free safety app. Do not claim you can dispatch emergency services. If anyone may be hurt, tell them to call local emergency services first. Be calm, brief, and practical.";
   if (kind === "setup") {
-    return `${header}\n\nHelp me set up Circle Guard for ${state.circle.name}. Invite code: ${state.circle.inviteCode}. Members: ${members}. Give a short checklist: consent, location permission, places like home and school, SOS, and Protect this drive.`;
+    return `${header}\n\nHelp me set up Fam Alert for ${state.circle.name}. Invite code: ${state.circle.inviteCode}. Members: ${members}. Give a short checklist: consent, location permission, places like home and school, SOS, and Protect this drive.`;
   }
   if (kind === "drive") {
     return `${header}\n\nReview this drive. Protecting now: ${protecting ? "yes" : "no"}. Miles: ${(stats.distanceM / 1609).toFixed(1)}. Top speed mph: ${Math.round(mpsToMph(stats.maxSpeedMps))}. Hard brakes: ${stats.hardBrakes}. Rapid acceleration: ${stats.rapidAccels}. 80+ mph events: ${stats.speedingEvents}. Phone moves: ${stats.phoneMoves}. Crash suspected: ${stats.crashSuspected ? "yes" : "no"}. Explain what these numbers mean and what to talk about with the driver.`;
   }
   if (kind === "crash") {
-    return `${header}\n\nA crash check just happened in Circle Guard. Latest alert: ${latest ? latest.message : "none yet"}. Give the driver and the family a short list of what to do in the next few minutes. Remind them this app cannot call emergency services.`;
+    return `${header}\n\nA crash check just happened in Fam Alert. Latest alert: ${latest ? latest.message : "none yet"}. Give the driver and the family a short list of what to do in the next few minutes. Remind them this app cannot call emergency services.`;
   }
   if (kind === "message") {
     return `${header}\n\nDraft a short check-in I can send my circle. Members: ${members}. Latest alert: ${latest ? latest.message : "none"}. Keep it kind and specific.`;
   }
-  return `${header}\n\nExplain this Circle Guard alert in plain language and say what the family should do next. Alert: ${latest ? `${latest.kind}: ${latest.message}` : "No alerts yet."} Members: ${members}.`;
+  return `${header}\n\nExplain this Fam Alert alert in plain language and say what the family should do next. Alert: ${latest ? `${latest.kind}: ${latest.message}` : "No alerts yet."} Members: ${members}.`;
 }

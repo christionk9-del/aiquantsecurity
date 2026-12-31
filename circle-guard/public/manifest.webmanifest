@@ -1,6 +1,6 @@
 {
-  "name": "Circle Guard",
-  "short_name": "Circle Guard",
+  "name": "Fam Alert",
+  "short_name": "Fam Alert",
   "description": "Free family location, SOS, and drive protection.",
   "start_url": "/",
   "display": "standalone",

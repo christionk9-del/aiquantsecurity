@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Circle Guard",
+  title: "Fam Alert",
   description:
     "Free family circle with live location, place alerts, SOS, and Protect this drive crash checks. Works with free Claude or Grok.",
   manifest: "/manifest.webmanifest",
@@ -35,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
-        <meta property="og:title" content="Circle Guard" />
+        <meta property="og:title" content="Fam Alert" />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
