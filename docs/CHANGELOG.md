@@ -2,6 +2,24 @@
 
 Newest first. Rules for entries are in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-31 22:21 UTC, Grok
+
+Renamed the family safety app from Circle Guard to Fam Alert, as Christion asked. The name changed on the welcome screen, the app header, the browser title, the home-screen name, and the share card.
+
+**Tested:** Fam Alert production build and lint, the welcome screen in a browser, and `python3 -m unittest`. No real emergency message was sent.
+
+## 2026-12-31 21:36 UTC, Grok
+
+Circle Guard now keeps member, circle, and place names as plain text on the map and in the circle lists. Names may use letters, numbers, spaces, apostrophes, periods, and hyphens.
+
+**Tested:** Circle Guard production build and lint, name sanitizer checks, and `python3 -m unittest`. No real emergency message was sent.
+
+## 2026-12-31 21:34 UTC, Grok
+
+Added Circle Guard in `circle-guard/`, a free family safety app with circle location sharing, place alerts, SOS, Protect this drive crash checks, and copyable prompts for free Claude or Grok. It is separate from the AQS Cyber site and should not be merged onto `aqscyber.com`.
+
+**Tested:** `python3 -m unittest` in this repository. Circle Guard production build, create/join, map, SOS, crash check, places, and AI prompt copy in a browser. No real emergency message was sent.
+
 ## 2026-12-29 12:16 UTC, Claude
 
 Removed the directory of other companies and its search button from `index.html`, as Christion asked. Visitors now ask AQS Cyber when they need a specialist or tool. Hardening is now section C.
